@@ -9,9 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f782d0d89220bf640add4e009646f3a8, type: 3}
-  m_Name: Risktaker
-  m_EditorClassIdentifier: Assembly-CSharp::Risktaker
-  displayName: New Augment
-  description: 
-  icon: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: bca4d96df07076e40ba193ab8eaa4f0d, type: 3}
+  m_Name: BalanceSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BalanceSettings
+  critDamageMultiplier: 2
+  rerollInitiativeTies: 1
+  rollRevealDelay: 1
+  messageDelay: 1

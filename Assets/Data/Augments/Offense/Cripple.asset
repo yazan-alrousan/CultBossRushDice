@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bbe3e7eb4edf514fbe3960e786f9938, type: 3}
   m_Name: Cripple
   m_EditorClassIdentifier: Assembly-CSharp::Cripple
-  displayName: New Augment
+  displayName: Cripple
   description: 
   icon: {fileID: 0}
   treeAttackBonus: 2

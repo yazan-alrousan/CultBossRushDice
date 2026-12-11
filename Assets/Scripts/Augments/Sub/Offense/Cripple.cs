@@ -41,6 +41,7 @@ public class Cripple : OffenseAugment
         if (active <= 0) return;
 
         ctx.Bonus -= active * debuffPerStack;
+        CombatNotes.CrippleTriggered = true;   // new
         Set(owner, Banked(owner), 0);                 // debuff is used up
     }
 

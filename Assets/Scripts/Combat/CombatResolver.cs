@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-
+using UnityEngine;
 /// <summary>
 /// THE RULES OF COMBAT. No UI, no waiting, no MonoBehaviour.
 ///
@@ -122,6 +122,21 @@ public class CombatResolver
         return dmg;
     }
 
+    // Mitigation: a plain d20 (no bonuses), halved, subtracted from the incoming damage.
+    public RollContext RollMitigation(AttackOutcome outcome)
+    {
+        var roll = Roll(RollType.Mitigation, outcome.Defender, outcome.Attacker, 0);
+        outcome.MitigationRoll = roll;
+
+        int incoming = outcome.DamageRoll != null ? outcome.DamageRoll.Total : 0;
+        outcome.Mitigation = Mathf.Clamp(roll.Natural / 2, 0, incoming);   // 16 -> 8, never negative
+
+        foreach (var pair in CollectAugments(outcome.Attacker, outcome.Defender))
+            pair.Key.OnMitigationRolled(outcome, pair.Value);              // heals happen here, before damage
+
+        return roll;
+    }
+
     // ------------------------------------------------------------------
     // Step 6: apply damage, let augments react, announce it
     // ------------------------------------------------------------------
@@ -129,7 +144,7 @@ public class CombatResolver
     {
         if (outcome.Hit && outcome.DamageRoll != null)
         {
-            outcome.DamageDealt = outcome.DamageRoll.Total;
+            outcome.DamageDealt = Mathf.Max(0, outcome.DamageRoll.Total - outcome.Mitigation);
             outcome.Defender.TakeDamage(outcome.DamageDealt);
         }
 

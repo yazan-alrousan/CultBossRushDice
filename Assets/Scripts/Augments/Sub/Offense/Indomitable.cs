@@ -17,7 +17,7 @@ public class Indomitable : OffenseAugment
 
         // The turn that follows the revive is already attack #1, so owe attackTurns - 1 more.
         ExtraTurns.Player = attackTurns - 1;
-        ExtraTurns.Announcement = "INDOMITABLE! YOU RISE WITH " + reviveHP + " HP. " + attackTurns + " ATTACKS!";
+        ExtraTurns.Announcement = "INDOMITABLE";
         return true;
     }
 

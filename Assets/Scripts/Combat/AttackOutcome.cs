@@ -6,6 +6,8 @@ public class AttackOutcome
 
     public RollContext AttackRoll;
     public RollContext DefenseRoll;   // null when the defender has a fixed defense (enemies)
+    public RollContext MitigationRoll;   // null if nothing mitigated this attack
+    public int Mitigation;               // damage subtracted by the mitigation roll
     public int DefenseValue;          // the number the attack had to be HIGHER than
 
     public bool Hit;

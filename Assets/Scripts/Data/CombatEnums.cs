@@ -4,7 +4,8 @@ public enum RollType
     Initiative,
     Attack,
     Defense,
-    Damage
+    Damage,
+    Mitigation,  //only available when withstand is equipped
 }
 
 /// <summary>

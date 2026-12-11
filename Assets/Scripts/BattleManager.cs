@@ -31,13 +31,14 @@ public class BattleManager : MonoBehaviour
     public event System.Action<bool> RollPrompted;   // true = first roll of a turn
     public event System.Action RollStarted;          // player pressed the roll button
 
-    enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, Busy, Over }
+    enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, PlayerMitigation, Busy, Over }
     State state = State.Busy;
 
     CombatResolver resolver;
     Combatant player, enemy;
     RollContext pendingEnemyAttack;
     AttackOutcome pendingOutcome;
+    AttackOutcome incomingOutcome;   // enemy hit waiting for the player's mitigation roll
 
     public Combatant Player { get { return player; } }
     public Combatant Enemy { get { return enemy; } }
@@ -84,7 +85,7 @@ public class BattleManager : MonoBehaviour
         if (rollButtonLabel != null) rollButtonLabel.text = label;
         if (rollButton != null) rollButton.gameObject.SetActive(true);
 
-         bool firstRollOfTurn = next == State.PlayerAttack || next == State.PlayerDefense;
+        bool firstRollOfTurn = next == State.PlayerAttack || next == State.PlayerDefense;
         if (RollPrompted != null) RollPrompted(firstRollOfTurn);
     }
 
@@ -104,6 +105,7 @@ public class BattleManager : MonoBehaviour
             case State.PlayerAttack: StartCoroutine(DoPlayerAttack()); break;
             case State.PlayerDamage: StartCoroutine(DoPlayerDamage()); break;
             case State.PlayerDefense: StartCoroutine(DoPlayerDefense()); break;
+            case State.PlayerMitigation: StartCoroutine(DoPlayerMitigation()); break;
         }
     }
 
@@ -112,7 +114,7 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void BeginInitiative()
     {
-        Say("ROLL INITIATIVE!");
+        Say("ROLL INITIATIVE");
         AskForRoll("Roll Initiative", State.Initiative);
     }
 
@@ -126,7 +128,7 @@ public class BattleManager : MonoBehaviour
         int result = resolver.CompareInitiative(p, e);
         if (result == 0 && resolver.Balance.rerollInitiativeTies)
         {
-            Say("TIE! ROLL AGAIN.");
+            Say("DRAW. ROLL AGAIN.");
             yield return new WaitForSeconds(MessageDelay);
             BeginInitiative();
             yield break;
@@ -143,10 +145,10 @@ public class BattleManager : MonoBehaviour
     {
         if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
 
-        string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + "  " : "";
+        string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
         ExtraTurns.Announcement = null;
 
-        Say(intro + (enemy.UsesFixedDefense ? "YOUR TURN. BEAT " + enemy.FixedDefense + " TO HIT!" : "YOUR TURN. ATTACK!"));
+        Say(intro + "YOUR TURN.");
         AskForRoll("Roll Attack", State.PlayerAttack);
     }
 
@@ -154,20 +156,26 @@ public class BattleManager : MonoBehaviour
     {
         var atk = resolver.RollAttack(player, enemy);
         var def = resolver.RollDefense(enemy, player);   // null for enemies with fixed defense
-        Say("ATTACK: " + Describe(atk) + "   VS   " + EnemyName + " DEFENSE: " + (def != null ? Describe(def) : enemy.FixedDefense.ToString()));
+        var outcome = resolver.ResolveHit(player, enemy, atk, def);
+
+        Say("ATK ROLL: " + Describe(atk));                    // #5
         yield return new WaitForSeconds(RevealDelay);
 
-        var outcome = resolver.ResolveHit(player, enemy, atk, def);
         if (outcome.Hit)
         {
             pendingOutcome = outcome;
-            Say(outcome.Crit ? "NATURAL 20! CRITICAL HIT! ROLL DAMAGE (x" + resolver.Balance.critDamageMultiplier + ")" : "HIT! ROLL DAMAGE.");
+            if (outcome.Crit)
+                yield return SayThen("NATURAL 20! CRITICAL HIT! (x" + resolver.Balance.critDamageMultiplier + ")");
+            else
+                yield return SayThen("HIT!");                                      // #6, first message
+            Say("ROLL DAMAGE");                                                    // #6, second message
             AskForRoll("Roll Damage", State.PlayerDamage);
             yield break;
         }
 
         resolver.ApplyOutcome(outcome);
-        Say(outcome.CritFail ? "NATURAL 1! CRITICAL FAIL, YOU MISS." : "BLOCKED!");
+        if (outcome.CritFail) yield return SayThen("NATURAL 1! CRITICAL FAIL.");
+        Say(outcome.CritFail ? "YOU MISS" : "BLOCKED!");                           // #7, second message
         yield return new WaitForSeconds(MessageDelay);
         AfterPlayerAttack();
     }
@@ -177,7 +185,9 @@ public class BattleManager : MonoBehaviour
         var dmg = resolver.RollDamage(pendingOutcome);
         resolver.ApplyOutcome(pendingOutcome);
         RefreshBars();
-        Say("DAMAGE: " + Describe(dmg) + ".  " + EnemyName + " TAKES " + pendingOutcome.DamageDealt + "!");
+        string tag = CombatNotes.FinesseTriggered ? " (FINESSE)" : "";
+        CombatNotes.FinesseTriggered = false;
+        Say(dmg.Total + " DAMAGE" + tag);
         if (pendingOutcome.DamageDealt > 0 && enemyImage != null) yield return StartCoroutine(Shake());
         yield return new WaitForSeconds(MessageDelay);
         pendingOutcome = null;
@@ -189,12 +199,17 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     // Enemy attacks
     // ------------------------------------------------------------------
-    void EnemyTurn()
+    void EnemyTurn() { StartCoroutine(EnemyTurnRoutine()); }
+
+    IEnumerator EnemyTurnRoutine()
     {
         pendingEnemyAttack = resolver.RollAttack(enemy, player);
+        string crip = CombatNotes.CrippleTriggered ? " (CRIPPLED)" : "";
+        CombatNotes.CrippleTriggered = false;
+        yield return SayThen(EnemyName + " ATTACKS: " + Describe(pendingEnemyAttack) + crip);
         if (!player.UsesFixedDefense)
         {
-            Say(EnemyName + " ATTACKS: " + Describe(pendingEnemyAttack) + ".  ROLL HIGHER OR EQUAL TO BLOCK!");
+            Say("ROLL DEFENSE");
             AskForRoll("Roll Defense", State.PlayerDefense);
         }
         else
@@ -208,31 +223,91 @@ public class BattleManager : MonoBehaviour
     {
         if (ExtraTurns.Player > 0) { ExtraTurns.Player--; PlayerTurn(); }
         else EnemyTurn();
-    }    
+    }
 
     IEnumerator DoPlayerDefense()
     {
         var def = resolver.RollDefense(player, enemy);
-        Say(EnemyName + " ATTACK: " + Describe(pendingEnemyAttack) + "   VS   YOUR DEFENSE: " + (def != null ? Describe(def) : player.FixedDefense.ToString()));
+        var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
+        bool forced = PlayerForcesMiss();
+        if (forced) { outcome.Hit = false; outcome.Crit = false; }
+
+        string defText = def != null ? Describe(def) : player.FixedDefense.ToString();
+        Say("DEF ROLL: " + defText);                         // #10
         yield return new WaitForSeconds(RevealDelay);
 
-        var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
         if (outcome.Hit)
         {
-            var dmg = resolver.RollDamage(outcome);
-            resolver.ApplyOutcome(outcome);
-            RefreshBars();
-            Say((outcome.Crit ? "NATURAL 20! CRITICAL! " : "HIT! ") + "YOU TAKE " + outcome.DamageDealt + " DAMAGE (" + Describe(dmg) + ")");
+            resolver.RollDamage(outcome);
+
+            if (PlayerCanMitigate())
+            {
+                // Pause here: the player must press the button to roll mitigation
+                incomingOutcome = outcome;
+                yield return SayThen(outcome.Crit ? "CRITICAL HIT" : "HIT");        // #11
+                yield return SayThen(outcome.DamageRoll.Total + " DAMAGE");
+                Say("ROLL MITIGATION");
+                AskForRoll("Roll Mitigation", State.PlayerMitigation);
+                yield break;
+            }
+
+            FinishEnemyHit(outcome);
         }
         else
         {
             resolver.ApplyOutcome(outcome);
-            Say(outcome.CritFail ? EnemyName + " ROLLED A NATURAL 1 AND MISSES!" : "BLOCKED!");
+            Say(forced ? "VANISH" : outcome.CritFail ? "NATURAL 1. MISS" : "BLOCKED");   // #12
+            if (CombatNotes.Pending != null)                                              // #13
+            {
+                yield return SayThen(message.text);
+                Say(CombatNotes.Pending);
+                CombatNotes.Pending = null;
+                RefreshBars();
+            }
         }
         yield return new WaitForSeconds(MessageDelay);
 
         if (CheckFightOver()) yield break;
         PlayerTurn();
+    }
+
+    IEnumerator DoPlayerMitigation()
+    {
+        var outcome = incomingOutcome;
+        var roll = resolver.RollMitigation(outcome);   // augments (heal) react here, before damage lands
+        RefreshBars();
+
+        string note = "";
+        if (CombatNotes.Pending != null) { note = CombatNotes.Pending; CombatNotes.Pending = null; }
+        yield return SayThen(outcome.Mitigation + " BLOCKED");                       // #14
+        if (note != "") yield return SayThen(note);
+
+        FinishEnemyHit(outcome);
+        incomingOutcome = null;
+        yield return new WaitForSeconds(MessageDelay);
+
+        if (CheckFightOver()) yield break;
+        PlayerTurn();
+    }
+
+    void FinishEnemyHit(AttackOutcome outcome)
+    {
+        resolver.ApplyOutcome(outcome);
+        RefreshBars();
+        Say("YOU TAKE " + outcome.DamageDealt + " DAMAGE");                          // #15
+    }
+
+    bool PlayerForcesMiss()
+    {
+        foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
+            if (a.ConsumeGuaranteedDodge(player)) return true;
+        return false;
+    }
+    bool PlayerCanMitigate()
+    {
+        foreach (var a in player.Inventory.All())
+            if (a.OffersMitigation(player)) return true;
+        return false;
     }
 
     // ------------------------------------------------------------------
@@ -253,11 +328,11 @@ public class BattleManager : MonoBehaviour
             int gold = enemy.Data != null ? enemy.Data.goldReward : 0;
             RunState.AddGold(gold);
             RunState.RecordWin();
-            Say("VICTORY! +" + gold + " GOLD");
+            Say("VICTORY\n+" + gold + " GOLD");                                      // #16
         }
         else
         {
-            Say("YOU DIED...");
+            Say("YOU DIED");                                                         // #17
         }
 
         CombatEvents.RaiseFightEnded(player, won);
@@ -270,24 +345,27 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void Say(string text) { if (message != null) message.text = text; }
 
+    IEnumerator SayThen(string text)
+    {
+        Say(text);
+        yield return new WaitForSeconds(MessageDelay);
+    }
+
     void RefreshBars()
     {
         if (enemyBar != null) { enemyBar.maxValue = enemy.MaxHP; enemyBar.value = enemy.CurrentHP; }
         if (playerBar != null) { playerBar.maxValue = player.MaxHP; playerBar.value = player.CurrentHP; }
     }
 
-    /// <summary>"14", "14+2=16", "20 (NAT 20!)", damage "12+3=15 x2=30".</summary>
+    /// <summary>Minimal roll text: "14", "14 +5", "14 ADV", "14 DISADV", "14 REROLL".</summary>
     string Describe(RollContext r)
     {
         if (r == null) return "-";
         string s = r.Natural.ToString();
-        if (r.Bonus != 0) s += (r.Bonus > 0 ? "+" : "") + r.Bonus + "=" + (r.Natural + r.Bonus);
-        if (r.Type == RollType.Damage && r.Multiplier != 1f) s += " x" + r.Multiplier + "=" + r.Total;
-        if (r.Advantage > 0) s += " [ADV]";
-        else if (r.Advantage < 0) s += " [DIS]";
-        if (r.RerollCount > 0) s += " [REROLLED]";
-        if (r.IsCrit) s += " (NAT 20!)";
-        if (r.IsCritFail) s += " (NAT 1!)";
+        if (r.Bonus != 0) s += " " + (r.Bonus > 0 ? "+" : "") + r.Bonus;
+        if (r.Advantage > 0) s += " ADV";
+        else if (r.Advantage < 0) s += " DISADV";
+        if (r.RerollCount > 0) s += " REROLL";
         return s;
     }
 

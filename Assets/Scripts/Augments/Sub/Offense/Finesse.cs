@@ -14,5 +14,6 @@ public class Finesse : OffenseAugment
         int first = ctx.Natural;
         ctx.Reroll();                                  // rolls a new d20 into ctx.Natural
         if (ctx.Natural < first) ctx.Natural = first;  // keep the higher of the two
+        CombatNotes.FinesseTriggered = true;   // new
     }
 }

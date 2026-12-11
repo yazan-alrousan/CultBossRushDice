@@ -23,6 +23,17 @@ public abstract class Augment : ScriptableObject
     /// <summary>Flat bonus to a roll type or Max HP, e.g. +2 to Attack rolls.</summary>
     public virtual int GetBonus(BonusType type, Combatant owner) { return 0; }
 
+// Called after a hit's damage is rolled, but BEFORE it is applied.
+
+// Does this augment give the owner a manual mitigation roll when they are hit?
+    public virtual bool OffersMitigation(Combatant owner) { return false; }
+
+    // Called when the owner is attacked. Return true to force that attack to miss.
+    public virtual bool ConsumeGuaranteedDodge(Combatant owner) { return false; }
+
+    // Called right after the owner's mitigation roll, BEFORE damage is applied.
+    public virtual void OnMitigationRolled(AttackOutcome outcome, Combatant owner) { }
+
     /// <summary>Before the d20 is rolled: change ctx.Advantage, ctx.Bonus or ctx.Multiplier.</summary>
     public virtual void BeforeRoll(RollContext ctx, Combatant owner) { }
 
