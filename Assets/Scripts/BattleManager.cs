@@ -1,159 +1,267 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
 
+/// <summary>
+/// Runs one fight ON SCREEN: turn order, the roll button, messages, HP bars.
+/// It contains no rules: every roll and decision comes from CombatResolver.
+/// Player rolls happen when the button is pressed; enemy rolls happen automatically.
+/// </summary>
 public class BattleManager : MonoBehaviour
 {
+    [Header("Data (leave empty to use built-in test values)")]
+    public BalanceSettings balance;
+    [Tooltip("Used only when no run is active (e.g. pressing Play directly in this scene).")]
+    public CombatantData defaultPlayer;
+    [Tooltip("Used only when RunState.NextEnemy is not set.")]
+    public CombatantData defaultEnemy;
+
+    [Header("UI")]
     public Slider enemyBar, playerBar;
     public TMP_Text message;
     public Button rollButton;
     public TMP_Text rollButtonLabel;
     public RectTransform enemyImage;
 
-    public int enemyAC = 12;
-    public int playerDamage = 10;
-    public int enemyDamage = 5;
-    public int enemyMaxHP = 30;
-    public int playerMaxHP = 20;
+    [Header("Hooks (augment picker, scene loading...)")]
+    public UnityEvent onVictory;
+    public UnityEvent onDefeat;
 
-    enum State { Initiative, PlayerAttack, PlayerDodge, Busy, Over }
+    enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, Busy, Over }
     State state = State.Busy;
 
-    int enemyHP, playerHP;
-    int enemyInitRoll, enemyAttackRoll;
+    CombatResolver resolver;
+    Combatant player, enemy;
+    RollContext pendingEnemyAttack;
+    AttackOutcome pendingOutcome;
 
-    int D20() { return Random.Range(1, 21); }
+    public Combatant Player { get { return player; } }
+    public Combatant Enemy { get { return enemy; } }
 
+    float RevealDelay { get { return resolver.Balance.rollRevealDelay; } }
+    float MessageDelay { get { return resolver.Balance.messageDelay; } }
+    string EnemyName { get { return enemy.Name.ToUpper(); } }
+
+    // ------------------------------------------------------------------
     void Start()
     {
-        enemyHP = enemyMaxHP; playerHP = playerMaxHP;
-        enemyBar.maxValue = enemyMaxHP; enemyBar.value = enemyHP;
-        playerBar.maxValue = playerMaxHP; playerBar.value = playerHP;
+        resolver = new CombatResolver(balance);
+
+        if (!RunState.HasRun) RunState.StartNewRun(defaultPlayer != null ? defaultPlayer : MakeTestPlayer());
+        player = RunState.Player;
+
+        CombatantData enemyData = RunState.NextEnemy != null ? RunState.NextEnemy
+                                : defaultEnemy != null ? defaultEnemy : MakeTestEnemy();
+        enemy = new Combatant(enemyData, false);
+
+        var img = enemyImage != null ? enemyImage.GetComponent<Image>() : null;
+        if (img != null && enemyData.sprite != null) img.sprite = enemyData.sprite;
+
+        player.BeginFight();
+        enemy.BeginFight();
+        CombatEvents.RaiseFightStarted(player, enemy);
+
+        RefreshBars();
         BeginInitiative();
     }
 
-    // Shows the roll button with a label and sets what the next press means
+    // ------------------------------------------------------------------
+    // Roll button
+    // ------------------------------------------------------------------
     void AskForRoll(string label, State next)
     {
         state = next;
-        rollButtonLabel.text = label;
-        rollButton.gameObject.SetActive(true);
+        if (rollButtonLabel != null) rollButtonLabel.text = label;
+        if (rollButton != null) rollButton.gameObject.SetActive(true);
     }
 
-    void BeginInitiative()
-    {
-        enemyInitRoll = D20();
-        message.text = "ROLL INITIATIVE!";
-        AskForRoll("Roll Initiative", State.Initiative);
-    }
-
-    // Hooked to RollButton's OnClick
+    /// <summary>Hook this to the roll button's OnClick.</summary>
     public void OnRollPressed()
     {
         State pressed = state;
         if (pressed == State.Busy || pressed == State.Over) return;
 
         state = State.Busy;
-        rollButton.gameObject.SetActive(false);
+        if (rollButton != null) rollButton.gameObject.SetActive(false);
 
-        if (pressed == State.Initiative) StartCoroutine(DoInitiative());
-        else if (pressed == State.PlayerAttack) StartCoroutine(DoPlayerAttack());
-        else if (pressed == State.PlayerDodge) StartCoroutine(DoPlayerDodge());
+        switch (pressed)
+        {
+            case State.Initiative: StartCoroutine(DoInitiative()); break;
+            case State.PlayerAttack: StartCoroutine(DoPlayerAttack()); break;
+            case State.PlayerDamage: StartCoroutine(DoPlayerDamage()); break;
+            case State.PlayerDefense: StartCoroutine(DoPlayerDefense()); break;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Initiative
+    // ------------------------------------------------------------------
+    void BeginInitiative()
+    {
+        Say("ROLL INITIATIVE!");
+        AskForRoll("Roll Initiative", State.Initiative);
     }
 
     IEnumerator DoInitiative()
     {
-        int p = D20();
-        message.text = "YOU GOT " + p + ". PIG ROLLED " + enemyInitRoll + ".";
-        yield return new WaitForSeconds(3f);
+        var p = resolver.RollInitiative(player, enemy);
+        var e = resolver.RollInitiative(enemy, player);
+        Say("YOU ROLLED " + Describe(p) + ".  " + EnemyName + " ROLLED " + Describe(e) + ".");
+        yield return new WaitForSeconds(RevealDelay + MessageDelay);
 
-        if (p == enemyInitRoll)
+        int result = resolver.CompareInitiative(p, e);
+        if (result == 0 && resolver.Balance.rerollInitiativeTies)
         {
-            message.text = "DRAW";
-            yield return new WaitForSeconds(3f);
+            Say("TIE! ROLL AGAIN.");
+            yield return new WaitForSeconds(MessageDelay);
             BeginInitiative();
+            yield break;
         }
-        else if (p > enemyInitRoll)
-        {
-            message.text = "YOUR TURN";
-            yield return new WaitForSeconds(3f);
-            PlayerTurn();
-        }
-        else
-        {
-            message.text = "PIG'S TURN";
-            yield return new WaitForSeconds(3f);
-            EnemyTurn();
-        }
+
+        if (result >= 0) PlayerTurn();
+        else EnemyTurn();
     }
 
+    // ------------------------------------------------------------------
+    // Player attacks
+    // ------------------------------------------------------------------
     void PlayerTurn()
     {
-        message.text = "ROLL HIGHER THAN " + enemyAC + ".";
+        Say(enemy.UsesFixedDefense ? "YOUR TURN. BEAT " + enemy.FixedDefense + " TO HIT!" : "YOUR TURN. ATTACK!");
         AskForRoll("Roll Attack", State.PlayerAttack);
     }
 
     IEnumerator DoPlayerAttack()
     {
-        int r = D20();
-        message.text = "YOU GOT " + r + "...";
-        yield return new WaitForSeconds(3f);
+        var atk = resolver.RollAttack(player, enemy);
+        var def = resolver.RollDefense(enemy, player);   // null for enemies with fixed defense
+        Say("ATTACK: " + Describe(atk) + "   VS   " + EnemyName + " DEFENSE: " + (def != null ? Describe(def) : enemy.FixedDefense.ToString()));
+        yield return new WaitForSeconds(RevealDelay);
 
-        if (r > enemyAC)
+        var outcome = resolver.ResolveHit(player, enemy, atk, def);
+        if (outcome.Hit)
         {
-            enemyHP -= playerDamage;
-            enemyBar.value = Mathf.Max(enemyHP, 0);
-            message.text = "Hit! You deal " + playerDamage + " damage.";
-            yield return StartCoroutine(Shake());
-        }
-        else
-        {
-            message.text = "MISS!";
-        }
-        yield return new WaitForSeconds(3f);
-
-        if (enemyHP <= 0)
-        {
-            message.text = "VICTORY!";
-            state = State.Over;
+            pendingOutcome = outcome;
+            Say(outcome.Crit ? "NATURAL 20! CRITICAL HIT! ROLL DAMAGE (x" + resolver.Balance.critDamageMultiplier + ")" : "HIT! ROLL DAMAGE.");
+            AskForRoll("Roll Damage", State.PlayerDamage);
             yield break;
         }
+
+        resolver.ApplyOutcome(outcome);
+        Say(outcome.CritFail ? "NATURAL 1! CRITICAL FAIL, YOU MISS." : "BLOCKED!");
+        yield return new WaitForSeconds(MessageDelay);
         EnemyTurn();
     }
 
-    void EnemyTurn()
+    IEnumerator DoPlayerDamage()
     {
-        enemyAttackRoll = D20();
-        message.text = "PIG ROLLED " + enemyAttackRoll + ". ROLL HIGHER TO DODGE!";
-        AskForRoll("Roll Dodge", State.PlayerDodge);
+        var dmg = resolver.RollDamage(pendingOutcome);
+        resolver.ApplyOutcome(pendingOutcome);
+        RefreshBars();
+        Say("DAMAGE: " + Describe(dmg) + ".  " + EnemyName + " TAKES " + pendingOutcome.DamageDealt + "!");
+        if (pendingOutcome.DamageDealt > 0 && enemyImage != null) yield return StartCoroutine(Shake());
+        yield return new WaitForSeconds(MessageDelay);
+        pendingOutcome = null;
+
+        if (CheckFightOver()) yield break;
+        EnemyTurn();
     }
 
-    IEnumerator DoPlayerDodge()
+    // ------------------------------------------------------------------
+    // Enemy attacks
+    // ------------------------------------------------------------------
+    void EnemyTurn()
     {
-        int r = D20();
-        message.text = "YOU GOT " + r + "...";
-        yield return new WaitForSeconds(3f);
-
-        if (r > enemyAttackRoll)
+        pendingEnemyAttack = resolver.RollAttack(enemy, player);
+        if (!player.UsesFixedDefense)
         {
-            message.text = "DODGE!";
+            Say(EnemyName + " ATTACKS: " + Describe(pendingEnemyAttack) + ".  ROLL HIGHER OR EQUAL TO BLOCK!");
+            AskForRoll("Roll Defense", State.PlayerDefense);
         }
         else
         {
-            playerHP -= enemyDamage;
-            playerBar.value = Mathf.Max(playerHP, 0);
-            message.text = "HIT!  " + enemyDamage + " DAMAGE!";
+            state = State.Busy;
+            StartCoroutine(DoPlayerDefense());
         }
-        yield return new WaitForSeconds(3f);
+    }
 
-        if (playerHP <= 0)
+    IEnumerator DoPlayerDefense()
+    {
+        var def = resolver.RollDefense(player, enemy);
+        Say(EnemyName + " ATTACK: " + Describe(pendingEnemyAttack) + "   VS   YOUR DEFENSE: " + (def != null ? Describe(def) : player.FixedDefense.ToString()));
+        yield return new WaitForSeconds(RevealDelay);
+
+        var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
+        if (outcome.Hit)
         {
-            message.text = "YOU DIED...";
-            state = State.Over;
-            yield break;
+            var dmg = resolver.RollDamage(outcome);
+            resolver.ApplyOutcome(outcome);
+            RefreshBars();
+            Say((outcome.Crit ? "NATURAL 20! CRITICAL! " : "HIT! ") + "YOU TAKE " + outcome.DamageDealt + " DAMAGE (" + Describe(dmg) + ")");
         }
+        else
+        {
+            resolver.ApplyOutcome(outcome);
+            Say(outcome.CritFail ? EnemyName + " ROLLED A NATURAL 1 AND MISSES!" : "BLOCKED!");
+        }
+        yield return new WaitForSeconds(MessageDelay);
+
+        if (CheckFightOver()) yield break;
         PlayerTurn();
+    }
+
+    // ------------------------------------------------------------------
+    // End of fight
+    // ------------------------------------------------------------------
+    bool CheckFightOver()
+    {
+        if (!enemy.IsDead && !player.IsDead) return false;
+        state = State.Over;
+        bool won = enemy.IsDead && !player.IsDead;
+
+        player.EndFight(won);
+        enemy.EndFight(!won);
+
+        if (won)
+        {
+            int gold = enemy.Data != null ? enemy.Data.goldReward : 0;
+            RunState.AddGold(gold);
+            RunState.RecordWin();
+            Say("VICTORY! +" + gold + " GOLD");
+        }
+        else
+        {
+            Say("YOU DIED...");
+        }
+
+        CombatEvents.RaiseFightEnded(player, won);
+        if (won) onVictory.Invoke(); else onDefeat.Invoke();
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------
+    void Say(string text) { if (message != null) message.text = text; }
+
+    void RefreshBars()
+    {
+        if (enemyBar != null) { enemyBar.maxValue = enemy.MaxHP; enemyBar.value = enemy.CurrentHP; }
+        if (playerBar != null) { playerBar.maxValue = player.MaxHP; playerBar.value = player.CurrentHP; }
+    }
+
+    /// <summary>"14", "14+2=16", "20 (NAT 20!)", damage "12+3=15 x2=30".</summary>
+    string Describe(RollContext r)
+    {
+        if (r == null) return "-";
+        string s = r.Natural.ToString();
+        if (r.Bonus != 0) s += (r.Bonus > 0 ? "+" : "") + r.Bonus + "=" + (r.Natural + r.Bonus);
+        if (r.Type == RollType.Damage && r.Multiplier != 1f) s += " x" + r.Multiplier + "=" + r.Total;
+        if (r.IsCrit) s += " (NAT 20!)";
+        if (r.IsCritFail) s += " (NAT 1!)";
+        return s;
     }
 
     IEnumerator Shake()
@@ -165,5 +273,20 @@ public class BattleManager : MonoBehaviour
             yield return new WaitForSeconds(0.03f);
         }
         enemyImage.anchoredPosition = start;
+    }
+
+    // Test values so the scene runs with nothing assigned.
+    static CombatantData MakeTestPlayer()
+    {
+        var d = ScriptableObject.CreateInstance<CombatantData>();
+        d.displayName = "You"; d.maxHP = 60; d.usesFixedDefense = false;
+        return d;
+    }
+
+    static CombatantData MakeTestEnemy()
+    {
+        var d = ScriptableObject.CreateInstance<CombatantData>();
+        d.displayName = "Pig"; d.maxHP = 50; d.usesFixedDefense = true; d.fixedDefense = 10; d.goldReward = 10;
+        return d;
     }
 }
