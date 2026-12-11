@@ -28,6 +28,8 @@ public class BattleManager : MonoBehaviour
     [Header("Hooks (augment picker, scene loading...)")]
     public UnityEvent onVictory;
     public UnityEvent onDefeat;
+    public event System.Action<bool> RollPrompted;   // true = first roll of a turn
+    public event System.Action RollStarted;          // player pressed the roll button
 
     enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, Busy, Over }
     State state = State.Busy;
@@ -81,6 +83,9 @@ public class BattleManager : MonoBehaviour
         state = next;
         if (rollButtonLabel != null) rollButtonLabel.text = label;
         if (rollButton != null) rollButton.gameObject.SetActive(true);
+
+         bool firstRollOfTurn = next == State.PlayerAttack || next == State.PlayerDefense;
+        if (RollPrompted != null) RollPrompted(firstRollOfTurn);
     }
 
     /// <summary>Hook this to the roll button's OnClick.</summary>
@@ -90,6 +95,7 @@ public class BattleManager : MonoBehaviour
         if (pressed == State.Busy || pressed == State.Over) return;
 
         state = State.Busy;
+        if (RollStarted != null) RollStarted();
         if (rollButton != null) rollButton.gameObject.SetActive(false);
 
         switch (pressed)
@@ -265,6 +271,9 @@ public class BattleManager : MonoBehaviour
         string s = r.Natural.ToString();
         if (r.Bonus != 0) s += (r.Bonus > 0 ? "+" : "") + r.Bonus + "=" + (r.Natural + r.Bonus);
         if (r.Type == RollType.Damage && r.Multiplier != 1f) s += " x" + r.Multiplier + "=" + r.Total;
+        if (r.Advantage > 0) s += " [ADV]";
+        else if (r.Advantage < 0) s += " [DIS]";
+        if (r.RerollCount > 0) s += " [REROLLED]";
         if (r.IsCrit) s += " (NAT 20!)";
         if (r.IsCritFail) s += " (NAT 1!)";
         return s;
