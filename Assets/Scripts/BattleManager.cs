@@ -49,6 +49,12 @@ public class BattleManager : MonoBehaviour
     {
         resolver = new CombatResolver(balance);
 
+        if (rollButton != null)
+        {
+            rollButton.onClick.RemoveAllListeners();
+            rollButton.onClick.AddListener(OnRollPressed);
+        }
+
         if (!RunState.HasRun) RunState.StartNewRun(defaultPlayer != null ? defaultPlayer : MakeTestPlayer());
         player = RunState.Player;
 
