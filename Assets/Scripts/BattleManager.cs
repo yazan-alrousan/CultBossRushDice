@@ -141,7 +141,12 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void PlayerTurn()
     {
-        Say(enemy.UsesFixedDefense ? "YOUR TURN. BEAT " + enemy.FixedDefense + " TO HIT!" : "YOUR TURN. ATTACK!");
+        if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
+
+        string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + "  " : "";
+        ExtraTurns.Announcement = null;
+
+        Say(intro + (enemy.UsesFixedDefense ? "YOUR TURN. BEAT " + enemy.FixedDefense + " TO HIT!" : "YOUR TURN. ATTACK!"));
         AskForRoll("Roll Attack", State.PlayerAttack);
     }
 
@@ -164,7 +169,7 @@ public class BattleManager : MonoBehaviour
         resolver.ApplyOutcome(outcome);
         Say(outcome.CritFail ? "NATURAL 1! CRITICAL FAIL, YOU MISS." : "BLOCKED!");
         yield return new WaitForSeconds(MessageDelay);
-        EnemyTurn();
+        AfterPlayerAttack();
     }
 
     IEnumerator DoPlayerDamage()
@@ -178,7 +183,7 @@ public class BattleManager : MonoBehaviour
         pendingOutcome = null;
 
         if (CheckFightOver()) yield break;
-        EnemyTurn();
+        AfterPlayerAttack();
     }
 
     // ------------------------------------------------------------------
@@ -198,6 +203,12 @@ public class BattleManager : MonoBehaviour
             StartCoroutine(DoPlayerDefense());
         }
     }
+
+    void AfterPlayerAttack()
+    {
+        if (ExtraTurns.Player > 0) { ExtraTurns.Player--; PlayerTurn(); }
+        else EnemyTurn();
+    }    
 
     IEnumerator DoPlayerDefense()
     {
@@ -229,6 +240,7 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     bool CheckFightOver()
     {
+        if (player.IsDead && player.TryRevive()) RefreshBars();
         if (!enemy.IsDead && !player.IsDead) return false;
         state = State.Over;
         bool won = enemy.IsDead && !player.IsDead;

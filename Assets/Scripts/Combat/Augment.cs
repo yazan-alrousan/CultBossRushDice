@@ -38,6 +38,9 @@ public abstract class Augment : ScriptableObject
     /// <summary>End of every fight.</summary>
     public virtual void OnFightEnd(Combatant owner, bool ownerWon) { }
 
+    // Called when the owner reaches 0 HP. Return true if the augment saved them.
+    public virtual bool OnDeath(Combatant owner) { return false; }
+
     /// <summary>The moment the augment enters the inventory (e.g. "heal 10 when picked").</summary>
     public virtual void OnAdded(Combatant owner) { }
 

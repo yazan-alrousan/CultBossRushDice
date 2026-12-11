@@ -77,6 +77,22 @@ public class Combatant
 
     public void HealToFull() { Heal(MaxHP); }
 
+    /// <summary>Bring a dead fighter back with exactly this much HP.</summary>
+    public void Revive(int hp)
+    {
+        int before = CurrentHP;
+        CurrentHP = Mathf.Clamp(hp, 1, MaxHP);
+        if (HPChanged != null) HPChanged(this, CurrentHP - before);
+    }
+
+    /// <summary>Ask the inventory whether any augment cheats death. True = saved.</summary>
+    public bool TryRevive()
+    {
+        foreach (var a in new List<Augment>(Inventory.All()))
+            if (a.OnDeath(this)) return true;
+        return false;
+    }
+
     public void ClampHP() { CurrentHP = Mathf.Clamp(CurrentHP, 0, MaxHP); }
 
     // ---------- per-fight memory for augments ----------
