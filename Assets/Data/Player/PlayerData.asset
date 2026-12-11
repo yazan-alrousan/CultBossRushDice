@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92334c08d1006c2419498012004146e0, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::CombatantData
-  displayName: Pig
+  displayName: Zan
   sprite: {fileID: 0}
-  maxHP: 30
-  usesFixedDefense: 1
+  maxHP: 50
+  usesFixedDefense: 0
   fixedDefense: 12
   initiativeBonus: 0
   attackBonus: 0
@@ -23,4 +23,6 @@ MonoBehaviour:
   damageBonus: 0
   weapon: {fileID: 0}
   goldReward: 10
-  startingAugments: []
+  startingAugments:
+  - {fileID: 11400000, guid: 7b4a86e66a0ac044e8e07fccf93a356b, type: 2}
+  - {fileID: 11400000, guid: a07a291ec3605e6458e78046bca4c393, type: 2}

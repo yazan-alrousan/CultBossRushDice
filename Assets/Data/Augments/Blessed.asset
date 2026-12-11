@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71e6561b21d8456428ffbc5a4b33e776, type: 3}
   m_Name: Blessed
   m_EditorClassIdentifier: Assembly-CSharp::Blessed
-  displayName: New Augment
-  description: 
-  icon: {fileID: 0}
+  displayName: 'Blessed '
+  description: +5 bonus to offensive rolls.
+  icon: {fileID: -2541891795978589341, guid: 6d14979717aefef45bd81fef7672b20e, type: 3}
   attackBonus: 5
