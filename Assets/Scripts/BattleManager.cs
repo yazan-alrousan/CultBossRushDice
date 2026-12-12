@@ -18,6 +18,10 @@ public class BattleManager : MonoBehaviour
     [Tooltip("Used only when RunState.NextEnemy is not set.")]
     public CombatantData defaultEnemy;
 
+    [Header("Roll icon (under the message)")]
+    public Image rollIcon;
+    public Sprite attackIcon, damageIcon, defenseIcon, mitigationIcon;
+
     [Header("UI")]
     public Slider enemyBar, playerBar;
     public TMP_Text message;
@@ -70,6 +74,7 @@ public class BattleManager : MonoBehaviour
 
         player.BeginFight();
         enemy.BeginFight();
+        FightLog.Begin(player, enemy);
         CombatEvents.RaiseFightStarted(player, enemy);
 
         RefreshBars();
@@ -79,9 +84,26 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     // Roll button
     // ------------------------------------------------------------------
+    void ShowRollIcon(State s)
+    {
+        if (rollIcon == null) return;
+        Sprite sprite = null;
+        switch (s)
+        {
+            case State.PlayerAttack:     sprite = attackIcon; break;
+            case State.PlayerDamage:     sprite = damageIcon; break;
+            case State.PlayerDefense:    sprite = defenseIcon; break;
+            case State.PlayerMitigation: sprite = mitigationIcon; break;
+        }
+        rollIcon.sprite = sprite;
+        rollIcon.enabled = sprite != null;
+    }
+
+    void HideRollIcon() { if (rollIcon != null) rollIcon.enabled = false; }
     void AskForRoll(string label, State next)
     {
         state = next;
+        ShowRollIcon(next);
         if (rollButtonLabel != null) rollButtonLabel.text = label;
         if (rollButton != null) rollButton.gameObject.SetActive(true);
 
@@ -96,6 +118,7 @@ public class BattleManager : MonoBehaviour
         if (pressed == State.Busy || pressed == State.Over) return;
 
         state = State.Busy;
+        HideRollIcon();
         if (RollStarted != null) RollStarted();
         if (rollButton != null) rollButton.gameObject.SetActive(false);
 
@@ -144,6 +167,7 @@ public class BattleManager : MonoBehaviour
     void PlayerTurn()
     {
         if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
+        FightLog.Turn(true);
 
         string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
         ExtraTurns.Announcement = null;
@@ -155,10 +179,11 @@ public class BattleManager : MonoBehaviour
     IEnumerator DoPlayerAttack()
     {
         var atk = resolver.RollAttack(player, enemy);
-        var def = resolver.RollDefense(enemy, player);   // null for enemies with fixed defense
-        var outcome = resolver.ResolveHit(player, enemy, atk, def);
+        bool autoResult = atk.IsCrit || atk.IsCritFail;                       // nat 20 / nat 1
+        var def = autoResult ? null : resolver.RollDefense(enemy, player);    // skip the defense roll
+        var outcome = resolver.ResolveHit(player, enemy, atk, def);           // creates 'outcome'
 
-        Say("ATK ROLL: " + Describe(atk));                    // #5
+        Say(Describe(atk) + (outcome.Hit ? " HIT" : " MISS"));                // #5
         yield return new WaitForSeconds(RevealDelay);
 
         if (outcome.Hit)
@@ -167,15 +192,15 @@ public class BattleManager : MonoBehaviour
             if (outcome.Crit)
                 yield return SayThen("NATURAL 20! CRITICAL HIT! (x" + resolver.Balance.critDamageMultiplier + ")");
             else
-                yield return SayThen("HIT!");                                      // #6, first message
-            Say("ROLL DAMAGE");                                                    // #6, second message
+                yield return SayThen("HIT!");                                 // #6, first message
+            Say("ROLL DAMAGE");                                               // #6, second message
             AskForRoll("Roll Damage", State.PlayerDamage);
             yield break;
         }
 
         resolver.ApplyOutcome(outcome);
         if (outcome.CritFail) yield return SayThen("NATURAL 1! CRITICAL FAIL.");
-        Say(outcome.CritFail ? "YOU MISS" : "BLOCKED!");                           // #7, second message
+        Say(outcome.CritFail ? "YOU MISS" : "BLOCKED!");                      // #7, second message
         yield return new WaitForSeconds(MessageDelay);
         AfterPlayerAttack();
     }
@@ -203,11 +228,14 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator EnemyTurnRoutine()
     {
+        FightLog.Turn(false);
         pendingEnemyAttack = resolver.RollAttack(enemy, player);
         string crip = CombatNotes.CrippleTriggered ? " (CRIPPLED)" : "";
         CombatNotes.CrippleTriggered = false;
         yield return SayThen(EnemyName + " ATTACKS: " + Describe(pendingEnemyAttack) + crip);
-        if (!player.UsesFixedDefense)
+
+        bool autoResult = pendingEnemyAttack.IsCrit || pendingEnemyAttack.IsCritFail;
+        if (!player.UsesFixedDefense && !autoResult)
         {
             Say("ROLL DEFENSE");
             AskForRoll("Roll Defense", State.PlayerDefense);
@@ -227,14 +255,18 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator DoPlayerDefense()
     {
-        var def = resolver.RollDefense(player, enemy);
+        bool autoResult = pendingEnemyAttack.IsCrit || pendingEnemyAttack.IsCritFail;
+        var def = autoResult ? null : resolver.RollDefense(player, enemy);
         var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
         bool forced = PlayerForcesMiss();
         if (forced) { outcome.Hit = false; outcome.Crit = false; }
 
-        string defText = def != null ? Describe(def) : player.FixedDefense.ToString();
-        Say("DEF ROLL: " + defText);                         // #10
-        yield return new WaitForSeconds(RevealDelay);
+        if (!autoResult)
+        {
+            string defText = def != null ? Describe(def) : player.FixedDefense.ToString();
+            Say(defText + (outcome.Hit ? " HIT" : " DODGED"));
+            yield return new WaitForSeconds(RevealDelay);
+        }
 
         if (outcome.Hit)
         {
@@ -335,6 +367,8 @@ public class BattleManager : MonoBehaviour
             Say("YOU DIED");                                                         // #17
         }
 
+        FightLog.End(won);
+
         CombatEvents.RaiseFightEnded(player, won);
         if (won) onVictory.Invoke(); else onDefeat.Invoke();
         return true;
@@ -343,8 +377,7 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
-    void Say(string text) { if (message != null) message.text = text; }
-
+    void Say(string text) { FightLog.Message(text); if (message != null) message.text = text; }
     IEnumerator SayThen(string text)
     {
         Say(text);
