@@ -2,9 +2,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// STEP 1: the simplest possible run.
-/// Main Menu → Play → fight scene → (win or lose) → back to the Main Menu.
-/// Static, so it survives scene loads. Later steps add the full step list.
+/// STEP 2: plays RunConfig → Steps top to bottom.
+/// Fight steps load the fight scene with that step's enemy.
+/// Cutscene / Pick / Shop steps aren't built yet, so for now they're logged and skipped.
+/// After the last step → back to the Main Menu.
+/// Static, so it survives scene loads.
 /// </summary>
 public static class GameFlow
 {
@@ -12,20 +14,59 @@ public static class GameFlow
     public const string MainMenuScene = "MainMenu";
     public const string FightScene = "TutorialFight";
 
-    /// <summary>Called by the main menu's Play button (through MainMenu.Play).</summary>
-    public static void StartRun(CombatantData playerData)
+    static RunConfig config;
+    static int stepIndex = -1;
+
+    public static RunStep CurrentStep
     {
-        Debug.Log("[Flow] StartRun. Player data: " + (playerData != null ? playerData.name : "none (test values)"));
-        RunState.StartNewRun(playerData);     // fresh HP, 0 gold, empty inventory
-        RunState.NextEnemy = null;            // null = the fight scene uses its own Default Enemy
-        LoadScene(FightScene);
+        get { return config != null && stepIndex >= 0 && stepIndex < config.steps.Count ? config.steps[stepIndex] : null; }
+    }
+
+    /// <summary>Called by the main menu's Play button (through MainMenu.Play).</summary>
+    public static void StartRun(RunConfig runConfig)
+    {
+        if (runConfig == null) { Debug.LogError("[Flow] No RunConfig on the MainMenu component."); return; }
+        config = runConfig;
+        stepIndex = -1;
+        Debug.Log("[Flow] StartRun with " + config.steps.Count + " steps. Player: " + (config.player != null ? config.player.name : "none (test values)"));
+        RunState.StartNewRun(config.player);     // fresh HP, 0 gold, empty inventory
+        NextStep();
+    }
+
+    /// <summary>Go to the next step in the list.</summary>
+    public static void NextStep()
+    {
+        stepIndex++;
+        var step = CurrentStep;
+        if (step == null)
+        {
+            Debug.Log("[Flow] No steps left. Run complete!");
+            LoadScene(MainMenuScene);            // Step 6 replaces this with the thank-you screen
+            return;
+        }
+
+        Debug.Log("[Flow] STEP " + stepIndex + ": " + step.kind + " '" + step.title + "'");
+
+        switch (step.kind)
+        {
+            case StepKind.Fight:
+                RunState.NextEnemy = step.enemy;  // BattleManager reads this when the scene starts
+                Debug.Log("[Flow] Enemy: " + (step.enemy != null ? step.enemy.displayName + " (" + step.enemy.maxHP + " HP)" : "none set, using the fight scene's Default Enemy"));
+                LoadScene(FightScene);
+                break;
+
+            default:
+                Debug.Log("[Flow] (" + step.kind + " screens come in a later step, skipping)");
+                NextStep();
+                break;
+        }
     }
 
     /// <summary>Called by FightEnd when BattleManager says the player won.</summary>
     public static void FightWon()
     {
         Debug.Log("[Flow] Fight WON. HP " + RunState.Player.CurrentHP + "/" + RunState.Player.MaxHP + ", gold " + RunState.Gold);
-        LoadScene(MainMenuScene);             // Step 2 replaces this with "go to the next step"
+        NextStep();
     }
 
     /// <summary>Called by FightEnd when BattleManager says the player lost.</summary>
@@ -33,7 +74,7 @@ public static class GameFlow
     {
         Debug.Log("[Flow] Fight LOST.");
         RunState.EndRun();
-        LoadScene(MainMenuScene);             // Step 6 replaces this with the death screen
+        LoadScene(MainMenuScene);                // Step 6 replaces this with the death screen
     }
 
     public static void LoadScene(string sceneName)

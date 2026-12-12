@@ -6,12 +6,12 @@ using UnityEngine;
 /// </summary>
 public class MainMenu : MonoBehaviour
 {
-    [Tooltip("Drag Assets/Data/Player/PlayerData here.")]
-    public CombatantData playerData;
+    [Tooltip("Drag your RunConfig asset here (Assets/Data/RunConfig).")]
+    public RunConfig runConfig;
 
     public void Play()
     {
         Debug.Log("[Menu] Play clicked");
-        GameFlow.StartRun(playerData);
+        GameFlow.StartRun(runConfig);
     }
 }

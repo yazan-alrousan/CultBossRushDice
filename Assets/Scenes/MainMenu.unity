@@ -574,7 +574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e8620b8233b55445b1a505959f10ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  playerData: {fileID: 11400000, guid: 586528c84cca14341976e38d64eb99bb, type: 2}
+  runConfig: {fileID: 11400000, guid: ede0d46513b2d374a9eb9c25fb18bcbd, type: 2}
 --- !u!1 &726717171
 GameObject:
   m_ObjectHideFlags: 0
