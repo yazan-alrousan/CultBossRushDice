@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98064a53aa5962741a62d83fbacf0433, type: 3}
+  m_Name: Bleed
+  m_EditorClassIdentifier: Assembly-CSharp::Bleed
+  displayName: Bleed
+  description: +2 to damage. Inflict Bleed on the enemy for 2 turns, causing them
+    to take 5 damage on a miss and 3 damage at the start of their next turn. The
+    effect refreshes if they miss again.
+  icon: {fileID: 0}
+  bonus: 2

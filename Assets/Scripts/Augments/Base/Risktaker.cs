@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(menuName = "Cult Dice/Augments/Risktaker", fileName = "Risktaker")]
 public class Risktaker : Augment
@@ -33,6 +34,7 @@ public class Risktaker : Augment
         {
             case Idle:                       // first roll, button not pressed
                 ctx.Bonus -= penalty;
+                if (ctx.Type == RollType.Attack) CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("RISKTAKER", -penalty));
                 owner.SetCounter(this, PendingAdvantage);
                 break;
             case Pressed:                    // first roll, button pressed
@@ -41,6 +43,7 @@ public class Risktaker : Augment
                 break;
             case PendingPenalty:             // second roll after choosing advantage
                 ctx.Bonus -= penalty;
+                if (ctx.Type == RollType.Attack) CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("RISKTAKER", -penalty));
                 owner.SetCounter(this, Idle);
                 break;
             case PendingAdvantage:           // second roll after taking the penalty

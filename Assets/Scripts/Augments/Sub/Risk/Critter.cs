@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(menuName = "Cult Dice/Augments/Critter", fileName = "Critter")]
 public class Critter : RiskAugment
@@ -23,6 +24,7 @@ public class Critter : RiskAugment
         if (IsAtkOrDef(ctx) && owner.GetCounter(this) == Penalized)
         {
             ctx.Bonus -= penalty;
+            if (ctx.Type == RollType.Attack) CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("CRITTER", -penalty));
             owner.SetCounter(this, 0);
         }
     }
