@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Risktaker
   m_EditorClassIdentifier: Assembly-CSharp::Risktaker
   displayName: Risktaker
-  description: 
+  description: Choose which roll to have advantage and which roll to have -3.
   icon: {fileID: 0}
   penalty: 3

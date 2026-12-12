@@ -1,0 +1,200 @@
+FIGHT LOG  2026-12-12 06:40:45
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +2, defense +2
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+      - Gambler: Every even attack roll reduces crit threshold by 1. Every odd attack roll increases crit threshold by 1 to a maximum of 3.
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 3  => TOTAL 3
+  INITIATIVE  PIG rolled d20 = 13  => TOTAL 13
+  screen: YOU ROLLED 3.  PIG ROLLED 13.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 50/50
+  ATTACK  PIG rolled d20 = 9  => TOTAL 9
+  screen: PIG ATTACKS: 9
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 10  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 9
+  screen: 10 -1 DODGED
+  RESULT  PIG attack 9 vs defense roll 9  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 50/50
+  augment state (YOU): Risktaker=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 6  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 8
+  screen: 6 +2 ADV MISS
+  RESULT  YOU attack 8 vs fixed defense 10  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED!
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 50/50
+  augment state (YOU): Gambler=10
+  ATTACK  PIG rolled d20 = 16  => TOTAL 16
+  screen: PIG ATTACKS: 16
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 2  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 1
+  screen: 2 -1 HIT
+  DAMAGE  PIG rolled d20 = 6  => TOTAL 6
+  HP  YOU -6  ->  94/100
+  RESULT  PIG attack 16 vs defense roll 1  =>  HIT
+  DAMAGE  roll 6, dealt 6 to YOU
+  screen: YOU TAKE 6 DAMAGE
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 94/100, Pig 50/50
+  augment state (YOU): Risktaker=3, Critter=1, Gambler=10
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 15  | ADVANTAGE (2 dice, kept highest)  => TOTAL 15
+  screen: 15 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  => TOTAL 1
+  HP  PIG -1  ->  49/50
+  RESULT  YOU attack 15 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 1, dealt 1 to PIG
+  screen: 1 DAMAGE
+
+==== TURN 5: PIG ATTACKS ====
+  HP: Zan 94/100, Pig 49/50
+  augment state (YOU): Gambler=11
+  ATTACK  PIG rolled d20 = 19  => TOTAL 19
+  screen: PIG ATTACKS: 19
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 11  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 10
+  screen: 11 -1 HIT
+  DAMAGE  PIG rolled d20 = 6  => TOTAL 6
+  HP  YOU -6  ->  88/100
+  RESULT  PIG attack 19 vs defense roll 10  =>  HIT
+  DAMAGE  roll 6, dealt 6 to YOU
+  screen: YOU TAKE 6 DAMAGE
+
+==== TURN 6: YOUR ATTACK ====
+  HP: Zan 88/100, Pig 49/50
+  augment state (YOU): Risktaker=3, Gambler=11
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 20  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 22  (NATURAL 20)
+  screen: 20 +2 ADV HIT
+  screen: CRITICAL HIT! (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  | multiplier x2  => TOTAL 2
+  HP  PIG -2  ->  47/50
+  RESULT  YOU attack 22 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 2, dealt 2 to PIG
+  screen: 2 DAMAGE
+
+==== TURN 7: PIG ATTACKS ====
+  HP: Zan 88/100, Pig 47/50
+  augment state (YOU): Gambler=21
+  ATTACK  PIG rolled d20 = 19  => TOTAL 19
+  screen: PIG ATTACKS: 19
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 20  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 19
+  screen: 20 -1 DODGED
+  RESULT  PIG attack 19 vs defense roll 19  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+
+==== TURN 8: YOUR ATTACK ====
+  HP: Zan 88/100, Pig 47/50
+  augment state (YOU): Risktaker=3, Gambler=21
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 13  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 15
+  screen: 13 +2 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 12  => TOTAL 12
+  HP  PIG -12  ->  35/50
+  RESULT  YOU attack 15 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 12, dealt 12 to PIG
+  screen: 12 DAMAGE
+
+==== TURN 9: PIG ATTACKS ====
+  HP: Zan 88/100, Pig 35/50
+  augment state (YOU): Gambler=22
+  ATTACK  PIG rolled d20 = 1  => TOTAL 1  (NATURAL 1)
+  screen: PIG ATTACKS: 1
+  RESULT  PIG attack 1 vs defense roll skipped  =>  CRITICAL FAIL (auto-miss)
+  screen: NATURAL 1. MISS
+
+==== TURN 10: YOUR ATTACK ====
+  HP: Zan 88/100, Pig 35/50
+  augment state (YOU): Gambler=22
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 18  (NATURAL 20)
+  screen: 19 -1 HIT
+  screen: CRITICAL HIT! (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 4  | multiplier x2  => TOTAL 8
+  HP  PIG -8  ->  27/50
+  RESULT  YOU attack 18 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 8, dealt 8 to PIG
+  screen: 8 DAMAGE
+
+==== TURN 11: PIG ATTACKS ====
+  HP: Zan 88/100, Pig 27/50
+  augment state (YOU): Risktaker=3, Gambler=23
+  ATTACK  PIG rolled d20 = 10  => TOTAL 10
+  screen: PIG ATTACKS: 10
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 7  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 9
+  screen: 7 +2 ADV HIT
+  DAMAGE  PIG rolled d20 = 12  => TOTAL 12
+  HP  YOU -12  ->  76/100
+  RESULT  PIG attack 10 vs defense roll 9  =>  HIT
+  DAMAGE  roll 12, dealt 12 to YOU
+  screen: YOU TAKE 12 DAMAGE
+
+==== TURN 12: YOUR ATTACK ====
+  HP: Zan 76/100, Pig 27/50
+  augment state (YOU): Gambler=23
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 10  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 12
+  screen: 10 +2 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 13  => TOTAL 13
+  HP  PIG -13  ->  14/50
+  RESULT  YOU attack 12 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 13, dealt 13 to PIG
+  screen: 13 DAMAGE
+
+==== TURN 13: PIG ATTACKS ====
+  HP: Zan 76/100, Pig 14/50
+  augment state (YOU): Risktaker=2, Gambler=33
+  ATTACK  PIG rolled d20 = 2  => TOTAL 2
+  screen: PIG ATTACKS: 2
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 15  | bonus -1 (Critter +1, Gambler +1)  => TOTAL 14
+  screen: 15 -1 DODGED
+  RESULT  PIG attack 2 vs defense roll 14  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+
+==== TURN 14: YOUR ATTACK ====
+  HP: Zan 76/100, Pig 14/50
+  augment state (YOU): Gambler=33
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus +2 (Critter +1, Gambler +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 21  (NATURAL 20)
+  screen: 19 +2 ADV HIT
+  screen: CRITICAL HIT! (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 14  | multiplier x2  => TOTAL 28
+  HP  PIG -14  ->  0/50
+  RESULT  YOU attack 21 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 28, dealt 28 to PIG
+  screen: 28 DAMAGE
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 14
+  Damage dealt by you: 64   Damage you took: 24
+  Final HP: Zan 76/100, Pig 0/50

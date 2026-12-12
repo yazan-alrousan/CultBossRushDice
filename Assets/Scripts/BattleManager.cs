@@ -166,7 +166,8 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void PlayerTurn()
     {
-        if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
+        if (CheckFightOver()) return;
+        if (PlayerSkipsTurn()) { StartCoroutine(SkipPlayerTurn()); return; }     // death at the start of our turn (revive happens inside)
         FightLog.Turn(true);
 
         string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
@@ -179,18 +180,20 @@ public class BattleManager : MonoBehaviour
     IEnumerator DoPlayerAttack()
     {
         var atk = resolver.RollAttack(player, enemy);
-        bool autoResult = atk.IsCrit || atk.IsCritFail;                       // nat 20 / nat 1
-        var def = autoResult ? null : resolver.RollDefense(enemy, player);    // skip the defense roll
-        var outcome = resolver.ResolveHit(player, enemy, atk, def);           // creates 'outcome'
+        bool paralyzed = PlayerGuaranteedHit();                                  // enemy can't defend
+        bool autoResult = atk.IsCrit || atk.IsCritFail || paralyzed;
+        var def = autoResult ? null : resolver.RollDefense(enemy, player);
+        var outcome = resolver.ResolveHit(player, enemy, atk, def);
+        if (paralyzed) { outcome.Hit = true; outcome.CritFail = false; }         // guaranteed hit, even over a nat 1       // creates 'outcome'
 
-        Say(Describe(atk) + (outcome.Hit ? " HIT" : " MISS"));                // #5
+        Say(Describe(atk) + (outcome.Hit ? " HIT" : " MISS") + (paralyzed ? " (PARALYZED)" : ""));
         yield return new WaitForSeconds(RevealDelay);
 
         if (outcome.Hit)
         {
             pendingOutcome = outcome;
             if (outcome.Crit)
-                yield return SayThen("NATURAL 20! CRITICAL HIT! (x" + resolver.Balance.critDamageMultiplier + ")");
+                yield return SayThen("CRITICAL HIT! (x" + resolver.Balance.critDamageMultiplier + ")");
             else
                 yield return SayThen("HIT!");                                 // #6, first message
             Say("ROLL DAMAGE");                                               // #6, second message
@@ -215,6 +218,11 @@ public class BattleManager : MonoBehaviour
         Say(dmg.Total + " DAMAGE" + tag);
         if (pendingOutcome.DamageDealt > 0 && enemyImage != null) yield return StartCoroutine(Shake());
         yield return new WaitForSeconds(MessageDelay);
+        if (CombatNotes.Pending != null)
+        {
+            yield return SayThen(CombatNotes.Pending);
+            CombatNotes.Pending = null;
+        }
         pendingOutcome = null;
 
         if (CheckFightOver()) yield break;
@@ -228,6 +236,12 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator EnemyTurnRoutine()
     {
+        if (EnemySkipsTurn())
+        {
+            yield return SayThen(EnemyName + " PARALYZED");
+            PlayerTurn();
+            yield break;
+        }
         FightLog.Turn(false);
         pendingEnemyAttack = resolver.RollAttack(enemy, player);
         string crip = CombatNotes.CrippleTriggered ? " (CRIPPLED)" : "";
@@ -264,7 +278,9 @@ public class BattleManager : MonoBehaviour
         if (!autoResult)
         {
             string defText = def != null ? Describe(def) : player.FixedDefense.ToString();
-            Say(defText + (outcome.Hit ? " HIT" : " DODGED"));
+            string par = CombatNotes.ParalyzeSelf ? " (PARALYZED)" : "";
+            CombatNotes.ParalyzeSelf = false;
+            Say(defText + (outcome.Hit ? " HIT" : " DODGED") + par);
             yield return new WaitForSeconds(RevealDelay);
         }
 
@@ -334,6 +350,33 @@ public class BattleManager : MonoBehaviour
         foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
             if (a.ConsumeGuaranteedDodge(player)) return true;
         return false;
+    }
+
+    bool EnemySkipsTurn()
+    {
+        foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
+            if (a.ConsumeEnemySkip(player)) return true;
+        return false;
+    }
+
+    bool PlayerGuaranteedHit()
+    {
+        foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
+            if (a.ConsumeGuaranteedHit(player)) return true;
+        return false;
+    }
+
+    bool PlayerSkipsTurn()
+    {
+        foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
+            if (a.ConsumeOwnerSkip(player)) return true;
+        return false;
+    }
+
+    IEnumerator SkipPlayerTurn()
+    {
+        yield return SayThen("PARALYZED");
+        EnemyTurn();
     }
     bool PlayerCanMitigate()
     {

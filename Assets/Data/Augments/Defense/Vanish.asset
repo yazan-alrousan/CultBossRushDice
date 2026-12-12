@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99799c883be76304e83f4d892920e464, type: 3}
   m_Name: Vanish
   m_EditorClassIdentifier: Assembly-CSharp::Vanish
-  displayName: New Augment
-  description: 
+  displayName: Vanish
+  description: On dodge, blink from existence and guarantee a dodge on the next turn
+    and a +5 bonus to damage.
   icon: {fileID: 0}
   treeDefenseBonus: 2
   minDifference: 5

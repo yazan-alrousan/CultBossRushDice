@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Cripple
   m_EditorClassIdentifier: Assembly-CSharp::Cripple
   displayName: Cripple
-  description: 
+  description: On a succesful hit where the natural attack roll is even, reduce the
+    enemy's next attack by -2. If the natural attack roll is odd, stack the debuff
+    for the next time you roll an even.
   icon: {fileID: 0}
   treeAttackBonus: 2
   debuffPerStack: 2

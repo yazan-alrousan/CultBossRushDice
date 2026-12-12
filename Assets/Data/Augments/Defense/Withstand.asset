@@ -12,8 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffc6dcbb25e636e4d8791a9c445ef9f6, type: 3}
   m_Name: Withstand
   m_EditorClassIdentifier: Assembly-CSharp::Withstand
-  displayName: New Augment
-  description: 
+  displayName: Withstand
+  description: When hit, roll to mitigate damage and reduce the damage taken by half
+    of your mitigation roll. On an even roll, gain a +5 to your next attack and damage
+    roll. On an odd roll, gain 10 HP.
   icon: {fileID: 0}
   treeDefenseBonus: 2
   evenBonus: 5

@@ -1,0 +1,119 @@
+FIGHT LOG  2026-12-12 06:16:44
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +1, defense +1
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 10  => TOTAL 10
+  INITIATIVE  PIG rolled d20 = 16  => TOTAL 16
+  screen: YOU ROLLED 10.  PIG ROLLED 16.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 50/50
+  ATTACK  PIG rolled d20 = 1  => TOTAL 1  (NATURAL 1)
+  screen: PIG ATTACKS: 1
+  RESULT  PIG attack 1 vs defense roll skipped  =>  CRITICAL FAIL (auto-miss)
+  screen: NATURAL 1. MISS
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 50/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus +1 (Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 20  (NATURAL 20)
+  screen: 19 +1 ADV HIT
+  screen: NATURAL 20! CRITICAL HIT! (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 18  | multiplier x2  => TOTAL 36
+  HP  PIG -36  ->  14/50
+  RESULT  YOU attack 20 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 36, dealt 36 to PIG
+  screen: 36 DAMAGE
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 14/50
+  augment state (YOU): Risktaker=2
+  ATTACK  PIG rolled d20 = 14  => TOTAL 14
+  screen: PIG ATTACKS: 14
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 3  | bonus -2 (Critter +1)  => TOTAL 1
+  screen: 3 -2 HIT
+  DAMAGE  PIG rolled d20 = 5  => TOTAL 5
+  HP  YOU -5  ->  95/100
+  RESULT  PIG attack 14 vs defense roll 1  =>  HIT
+  DAMAGE  roll 5, dealt 5 to YOU
+  screen: YOU TAKE 5 DAMAGE
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 95/100, Pig 14/50
+  augment state (YOU): Critter=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 9  | bonus -1 (Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 8
+  screen: 9 -1 ADV MISS
+  RESULT  YOU attack 8 vs fixed defense 10  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED!
+
+==== TURN 5: PIG ATTACKS ====
+  HP: Zan 95/100, Pig 14/50
+  augment state (YOU): Risktaker=2
+  ATTACK  PIG rolled d20 = 2  => TOTAL 2
+  screen: PIG ATTACKS: 2
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 1  | bonus -2 (Critter +1)  => TOTAL -1
+  screen: 1 -2 HIT
+  DAMAGE  PIG rolled d20 = 8  => TOTAL 8
+  HP  YOU -8  ->  87/100
+  RESULT  PIG attack 2 vs defense roll -1  =>  HIT
+  DAMAGE  roll 8, dealt 8 to YOU
+  screen: YOU TAKE 8 DAMAGE
+
+==== TURN 6: YOUR ATTACK ====
+  HP: Zan 87/100, Pig 14/50
+  augment state (YOU): Critter=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 16  | bonus -1 (Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 15
+  screen: 16 -1 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  => TOTAL 1
+  HP  PIG -1  ->  13/50
+  RESULT  YOU attack 15 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 1, dealt 1 to PIG
+  screen: 1 DAMAGE
+
+==== TURN 7: PIG ATTACKS ====
+  HP: Zan 87/100, Pig 13/50
+  augment state (YOU): Risktaker=2, Critter=1
+  ATTACK  PIG rolled d20 = 5  => TOTAL 5
+  screen: PIG ATTACKS: 5
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 11  | bonus -4 (Critter +1)  => TOTAL 7
+  screen: 11 -4 DODGED
+  RESULT  PIG attack 5 vs defense roll 7  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+
+==== TURN 8: YOUR ATTACK ====
+  HP: Zan 87/100, Pig 13/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 12  | bonus +1 (Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 13
+  screen: 12 +1 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 17  => TOTAL 17
+  HP  PIG -13  ->  0/50
+  RESULT  YOU attack 13 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 17, dealt 17 to PIG
+  screen: 17 DAMAGE
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 8
+  Damage dealt by you: 54   Damage you took: 13
+  Final HP: Zan 87/100, Pig 0/50

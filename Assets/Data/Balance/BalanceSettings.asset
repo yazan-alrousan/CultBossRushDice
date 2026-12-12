@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BalanceSettings
   critDamageMultiplier: 2
   rerollInitiativeTies: 1
-  rollRevealDelay: 1
-  messageDelay: 1
+  rollRevealDelay: 2
+  messageDelay: 2
