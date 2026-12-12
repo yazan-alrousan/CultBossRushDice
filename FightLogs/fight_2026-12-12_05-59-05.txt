@@ -1,0 +1,119 @@
+FIGHT LOG  2026-12-12 05:59:05
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +11, defense +11
+    augments:
+      - Blessed : +5 bonus to offensive rolls.
+      - Cripple
+      - Evasive: +5 to defense rolls
+      - Finesse
+      - New Augment
+      - New Augment
+      - Risktaker
+      - New Augment
+      - New Augment
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 9  => TOTAL 9
+  INITIATIVE  PIG rolled d20 = 18  => TOTAL 18
+  screen: YOU ROLLED 9.  PIG ROLLED 18.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 50/50
+  ATTACK  PIG rolled d20 = 7  => TOTAL 7
+  screen: PIG ATTACKS: 7
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 8  | bonus +11 (Evasive +5, New Augment +2, New Augment +2, New Augment +2)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 19
+  screen: 8 +11 ADV DODGED
+  HP  PIG -1  ->  49/50
+  RESULT  PIG attack 7 vs defense roll 19  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+  screen: BLOCKED
+  screen: VANISH
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 49/50
+  augment state (YOU): Risktaker=2, New Augment=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus +8 (Blessed  +5, Cripple +2, Finesse +2, New Augment +2)  => TOTAL 27
+  screen: 19 +8 HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 14  | bonus +5  => TOTAL 19
+  HP  PIG -19  ->  30/50
+  RESULT  YOU attack 27 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 19, dealt 19 to PIG
+  screen: 19 DAMAGE
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 30/50
+  augment state (YOU): Cripple=1, New Augment=1
+  ATTACK  PIG rolled d20 = 4  => TOTAL 4
+  screen: PIG ATTACKS: 4
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 15  | bonus +8 (Evasive +5, New Augment +2, New Augment +2, New Augment +2)  => TOTAL 23
+  screen: 15 +8 DODGED
+  HP  PIG -4  ->  26/50
+  RESULT  PIG attack 4 vs defense roll 23  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: VANISH
+  screen: VANISH
+  screen: RIPOSTE! 4 DAMAGE
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 26/50
+  augment state (YOU): Cripple=1, Risktaker=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 16  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, New Augment +2)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 27
+  screen: 16 +11 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 19  | REROLLED x1  => TOTAL 19
+  HP  PIG -19  ->  7/50
+  RESULT  YOU attack 27 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 19, dealt 19 to PIG
+  screen: 19 DAMAGE (FINESSE)
+
+==== TURN 5: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 7/50
+  augment state (YOU): Cripple=200
+  ATTACK  PIG rolled d20 = 18  | bonus -4  => TOTAL 14
+  screen: PIG ATTACKS: 18 -4 (CRIPPLED)
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 5  | bonus +8 (Evasive +5, New Augment +2, New Augment +2, New Augment +2)  => TOTAL 13
+  screen: 5 +8 HIT
+  DAMAGE  PIG rolled d20 = 3  => TOTAL 3
+  screen: HIT
+  screen: 3 DAMAGE
+  screen: ROLL MITIGATION
+  MITIGATION  YOU rolled d20 = 11  => TOTAL 11
+  HP  YOU +0  ->  100/100
+  screen: 3 BLOCKED
+  screen: ODD ROLL +10 HP
+  RESULT  PIG attack 14 vs defense roll 13  =>  HIT
+  DAMAGE  roll 3, mitigated -3, dealt 0 to YOU
+  screen: YOU TAKE 0 DAMAGE
+
+==== TURN 6: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 7/50
+  augment state (YOU): Risktaker=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 17  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, New Augment +2)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 28
+  screen: 17 +11 ADV HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 7  => TOTAL 7
+  HP  PIG -7  ->  0/50
+  RESULT  YOU attack 28 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 7, dealt 7 to PIG
+  screen: 7 DAMAGE
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 6
+  Damage dealt by you: 45   Damage you took: 0
+  Final HP: Zan 100/100, Pig 0/50

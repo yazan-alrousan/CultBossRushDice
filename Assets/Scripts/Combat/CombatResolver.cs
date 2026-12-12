@@ -45,14 +45,25 @@ public class CombatResolver
         var augments = CollectAugments(roller, opponent);
 
         // 1. augments act before the roll (advantage, extra bonus, multipliers)
-        foreach (var pair in augments) pair.Key.BeforeRoll(ctx, pair.Value);
+        foreach (var pair in augments)
+        {
+            int bonusBefore = ctx.Bonus, advBefore = ctx.Advantage;
+            pair.Key.BeforeRoll(ctx, pair.Value);
+            FightLog.NoteEffect(pair.Key, ctx.Bonus - bonusBefore, ctx.Advantage - advBefore, 0);
+        }
 
         // 2. roll the d20
         ctx.Natural = DiceRoller.Roll(DiceRoller.D20, ctx.Advantage);
 
         // 3. augments act after the roll (rerolls, reacting to the number)
-        foreach (var pair in augments) pair.Key.AfterRoll(ctx, pair.Value);
+        foreach (var pair in augments)
+        {
+            int rerollsBefore = ctx.RerollCount;
+            pair.Key.AfterRoll(ctx, pair.Value);
+            FightLog.NoteEffect(pair.Key, 0, 0, ctx.RerollCount - rerollsBefore);
+        }
 
+        FightLog.Roll(ctx);                 // <-- new
         CombatEvents.RaiseRollMade(ctx);
         return ctx;
     }
@@ -152,6 +163,7 @@ public class CombatResolver
             pair.Key.OnAttackResolved(outcome, pair.Value);
 
         CombatEvents.RaiseAttackResolved(outcome);
+        FightLog.Outcome(outcome);
     }
 
     /// <summary>A whole attack in one call (enemy turns, auto-battle, testing).</summary>

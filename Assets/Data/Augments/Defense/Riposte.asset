@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02be43ba8282e034ab1c75eaa59ce4d0, type: 3}
   m_Name: Riposte
   m_EditorClassIdentifier: Assembly-CSharp::Riposte
-  displayName: New Augment
-  description: 
+  displayName: Riposte
+  description: On dodge, redirect half of the damage you would've taken.
   icon: {fileID: 0}
   treeDefenseBonus: 2
   damageFraction: 0.5

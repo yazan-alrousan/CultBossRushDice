@@ -31,6 +31,11 @@ public abstract class Augment : ScriptableObject
     // Called when the owner is attacked. Return true to force that attack to miss.
     public virtual bool ConsumeGuaranteedDodge(Combatant owner) { return false; }
 
+    // Each returns true if the status was active, and uses it up.
+    public virtual bool ConsumeEnemySkip(Combatant owner) { return false; }      // the enemy loses its next attack
+    public virtual bool ConsumeGuaranteedHit(Combatant owner) { return false; }  // the owner's next attack auto-hits, no defense
+    public virtual bool ConsumeOwnerSkip(Combatant owner) { return false; }      // the owner loses their next attack turn
+
     // Called right after the owner's mitigation roll, BEFORE damage is applied.
     public virtual void OnMitigationRolled(AttackOutcome outcome, Combatant owner) { }
 

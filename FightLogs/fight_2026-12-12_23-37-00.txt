@@ -1,0 +1,104 @@
+FIGHT LOG  2026-12-12 23:37:00
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: defense +11
+    weapon: Kris Dagger
+    augments:
+      - Evasive: +5 to defense rolls
+      - Riposte: On dodge, redirect half of the damage you would've taken.
+      - Withstand: When hit, roll to mitigate damage and reduce the damage taken by half of your mitigation roll. On an even roll, gain a +5 to your next attack and damage roll. On an odd roll, gain 10 HP.
+      - Vanish: On dodge, blink from existence and guarantee a dodge on the next turn and a +5 bonus to damage.
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 6  => TOTAL 6
+  INITIATIVE  PIG rolled d20 = 5  => TOTAL 5
+  screen: YOU ROLLED 6.  PIG ROLLED 5.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 50/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 11  => TOTAL 11
+  screen: 11 HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  | bonus +6  => TOTAL 7
+  HP  PIG -7  ->  43/50
+  RESULT  YOU attack 11 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 7, dealt 7 to PIG
+  screen: 7 DAMAGE
+
+==== TURN 2: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 43/50
+  ATTACK  PIG rolled d20 = 2  => TOTAL 2
+  screen: PIG ATTACKS: 2
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 7  | bonus +11 (Evasive +5, Riposte +2, Withstand +2, Vanish +2)  => TOTAL 18
+  screen: 7 +11 DODGED
+  HP  PIG -9  ->  34/50
+  RESULT  PIG attack 2 vs defense roll 18  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+  screen: BLOCKED
+  screen: VANISH
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 34/50
+  augment state (YOU): Vanish=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 9  => TOTAL 9
+  screen: 9 MISS
+  RESULT  YOU attack 9 vs fixed defense 10  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED!
+
+==== TURN 4: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 34/50
+  augment state (YOU): Vanish=3
+  ATTACK  PIG rolled d20 = 9  => TOTAL 9
+  screen: PIG ATTACKS: 9
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 4  | bonus +11 (Evasive +5, Riposte +2, Withstand +2, Vanish +2)  => TOTAL 15
+  screen: 4 +11 DODGED
+  HP  PIG -3  ->  31/50
+  RESULT  PIG attack 9 vs defense roll 15  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: VANISH
+  screen: VANISH
+  screen: RIPOSTE! 3 DAMAGE
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 31/50
+  augment state (YOU): Vanish=2
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 18  => TOTAL 18
+  screen: 18 HIT
+  screen: HIT!
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 15  | bonus +7  => TOTAL 22
+  HP  PIG -22  ->  9/50
+  RESULT  YOU attack 18 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 22, dealt 22 to PIG
+  screen: 22 DAMAGE (BLEED)
+
+==== TURN 6: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 9/50
+  ATTACK  PIG rolled d20 = 11  => TOTAL 11
+  screen: PIG ATTACKS: 11
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 14  | bonus +11 (Evasive +5, Riposte +2, Withstand +2, Vanish +2)  => TOTAL 25
+  screen: 14 +11 DODGED
+  HP  PIG -8  ->  1/50
+  RESULT  PIG attack 11 vs defense roll 25  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: BLOCKED
+  screen: BLOCKED
+  screen: VANISH
+  HP  PIG -1  ->  0/50
+  screen: BLEED 5
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 6
+  Damage dealt by you: 29   Damage you took: 0
+  Final HP: Zan 100/100, Pig 0/50

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8298eb10663b3a4389757b178bda9ca, type: 3}
   m_Name: Indomitable
   m_EditorClassIdentifier: Assembly-CSharp::Indomitable
-  displayName: New Augment
-  description: 
+  displayName: Indomitable
+  description: On death, reserruct with 1 HP and 2 attacks.
   icon: {fileID: 0}
   treeAttackBonus: 2
   reviveHP: 1

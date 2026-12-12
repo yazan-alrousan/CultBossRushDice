@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(menuName = "Cult Dice/Augments/Withstand", fileName = "Withstand")]
 public class Withstand : DefenseAugment
@@ -37,6 +38,7 @@ public class Withstand : DefenseAugment
         if (ctx.Type == RollType.Attack && state == WaitingForAttack)
         {
             ctx.Bonus += evenBonus;
+            CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("WITHSTAND", evenBonus));
             owner.SetCounter(this, AttackRolled);
         }
         else if (ctx.Type == RollType.Damage && state == AttackRolled)

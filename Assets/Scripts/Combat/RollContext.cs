@@ -13,14 +13,14 @@ public class RollContext
     public int Advantage = 0;      // +1 = roll 2 keep high, -1 = roll 2 keep low
     public int Bonus = 0;          // all flat bonuses (weapon, monster, augments)
     public float Multiplier = 1f;  // damage only: crit x2, or augments
+    public int CritThreshold = 20;   // natural roll needed to crit (attack rolls only). Augments may lower it.
 
     // ---- the roll ----
     public int Natural;            // what the d20 showed
     public int RerollCount;
 
     /// <summary>Natural 20 on an ATTACK roll. Naturals mean nothing on other rolls.</summary>
-    public bool IsCrit { get { return Type == RollType.Attack && Natural == 20; } }
-
+    public bool IsCrit { get { return Type == RollType.Attack && Natural >= CritThreshold; } }
     /// <summary>Natural 1 on an ATTACK roll.</summary>
     public bool IsCritFail { get { return Type == RollType.Attack && Natural == 1; } }
 

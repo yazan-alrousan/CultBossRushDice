@@ -13,6 +13,10 @@ public class Combatant
     public string Name { get { return Data != null ? Data.displayName : "???"; } }
     public bool IsPlayer { get; private set; }
 
+    public int AbilityDamageBonus;   // set by BattleManager only while the player's damage roll is made
+    public int NextDefenseBonus;     // Brace: bonus to the next defense roll, cleared by BattleManager
+    public List<WeaponUpgrade> WeaponUpgrades = new List<WeaponUpgrade>();
+    public bool BraceActive;   // Brace: the next enemy attack is automatically blocked
     public WeaponData Weapon;
     public Inventory Inventory { get; private set; }
 
@@ -35,6 +39,7 @@ public class Combatant
         Data = data;
         IsPlayer = isPlayer;
         Weapon = data != null ? data.weapon : null;
+        if (Weapon != null && Weapon.startingUpgrades != null) WeaponUpgrades.AddRange(Weapon.startingUpgrades);
         Inventory = new Inventory(this);
         CurrentHP = MaxHP;
         if (data != null) foreach (var a in data.startingAugments) Inventory.Add(a);
@@ -47,6 +52,8 @@ public class Combatant
     {
         int total = Data != null ? Data.GetBaseBonus(type) : 0;
         if (type == BonusType.Damage && Weapon != null) total += Weapon.damageBonus;
+        if (type == BonusType.Damage) total += AbilityDamageBonus;
+        if (type == BonusType.Defense) total += NextDefenseBonus;
         total += GetAugmentBonus(type);
         return total;
     }
