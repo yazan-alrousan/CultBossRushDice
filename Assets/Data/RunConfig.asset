@@ -49,16 +49,16 @@ MonoBehaviour:
     enemy: {fileID: 0}
     tier: 2
     pick: 0
-  - title: 1st Weapon Upgrade
-    kind: 2
-    enemy: {fileID: 0}
-    tier: 2
-    pick: 3
   - title: 1st SHOP
     kind: 3
     enemy: {fileID: 0}
     tier: 2
     pick: 0
+  - title: 1st Weapon Upgrade
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 3
   - title: Fodder 2
     kind: 1
     enemy: {fileID: 0}
@@ -130,5 +130,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8df4a8974ff72a04eb2b88550323801c, type: 2}
   - {fileID: 0}
   - {fileID: 0}
-  shopPanelPrefab: {fileID: 0}
-  shopItems: []
+  shopPanelPrefab: {fileID: 4733413725387771038, guid: 859b2dc7c3932354081203142ded5460, type: 3}
+  shopItems:
+  - {fileID: 11400000, guid: 0e17efe6dd3531548b7549bb7ddf26ee, type: 2}
+  - {fileID: 11400000, guid: b2d9ec0ed789b1342aea45ddc46d1135, type: 2}
+  - {fileID: 11400000, guid: 1a88e86ba6a6aa549a89d56ab1f679a8, type: 2}

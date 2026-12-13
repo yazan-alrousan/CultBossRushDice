@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0036772bd66055f4fbdf3f1113f29b7f, type: 3}
   m_Name: TestHeal2
   m_EditorClassIdentifier: Assembly-CSharp::TestHealItem
-  displayName: Item
-  description: 
-  icon: {fileID: 0}
-  price: 10
+  displayName: Strenght Potion
+  description: +5 on damage rolls
+  icon: {fileID: 148125940194144, guid: 6834cc5d24b25e7488079cc6a7e04633, type: 3}
+  price: 25
   healAmount: 15
