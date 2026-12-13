@@ -1,0 +1,33 @@
+FIGHT LOG  2026-12-13 10:26:10
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: none
+    augments: none
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: initiative +20, attack +20, damage +20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 4  => TOTAL 4
+  INITIATIVE  PIG rolled d20 = 19  | bonus +20 (base +20)  => TOTAL 39
+  screen: YOU ROLLED 4.  PIG ROLLED 19 +20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 4  | bonus +20 (base +20)  => TOTAL 24
+  screen: PIG ATTACKS: 4 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 9  => TOTAL 9
+  screen: 9 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 3  | bonus +20 (base +20)  => TOTAL 23
+  HP  YOU -23  ->  77/100
+  RESULT  PIG attack 24 vs defense roll 9  =>  HIT
+  DAMAGE  roll 23, dealt 23 to YOU
+  screen: YOU TAKE 23 DAMAGE
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 77/100, Pig 120/120
+  screen: YOUR TURN.
