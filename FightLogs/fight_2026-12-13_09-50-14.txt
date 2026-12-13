@@ -1,0 +1,110 @@
+FIGHT LOG  2026-12-13 09:50:14
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: none
+    augments: none
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: initiative +20, attack +20, damage +20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 14  => TOTAL 14
+  INITIATIVE  PIG rolled d20 = 12  | bonus +20 (base +20)  => TOTAL 32
+  screen: YOU ROLLED 14.  PIG ROLLED 12 +20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 4  | bonus +20 (base +20)  => TOTAL 24
+  screen: PIG ATTACKS: 4 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 12  => TOTAL 12
+  screen: 12 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 2  | bonus +20 (base +20)  => TOTAL 22
+  HP  YOU -22  ->  78/100
+  RESULT  PIG attack 24 vs defense roll 12  =>  HIT
+  DAMAGE  roll 22, dealt 22 to YOU
+  screen: YOU TAKE 22 DAMAGE
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 78/100, Pig 120/120
+  screen: YOUR TURN.
+  screen: EVEN STEVEN
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 ATTACK ROLL
+  RESULT  YOU attack 8 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 78/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 7  | bonus +20 (base +20)  => TOTAL 27
+  screen: PIG ATTACKS: 7 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 4  => TOTAL 4
+  screen: 4 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 12  | bonus +20 (base +20)  => TOTAL 32
+  HP  YOU -32  ->  46/100
+  RESULT  PIG attack 27 vs defense roll 4  =>  HIT
+  DAMAGE  roll 32, dealt 32 to YOU
+  screen: YOU TAKE 32 DAMAGE
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 46/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 6  => TOTAL 6
+  screen: 6 ATTACK ROLL
+  RESULT  YOU attack 6 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 5: PIG ATTACKS ====
+  HP: Zan 46/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 3  | bonus +20 (base +20)  => TOTAL 23
+  screen: PIG ATTACKS: 3 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 14  => TOTAL 14
+  screen: 14 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 2  | bonus +20 (base +20)  => TOTAL 22
+  HP  YOU -22  ->  24/100
+  RESULT  PIG attack 23 vs defense roll 14  =>  HIT
+  DAMAGE  roll 22, dealt 22 to YOU
+  screen: YOU TAKE 22 DAMAGE
+
+==== TURN 6: YOUR ATTACK ====
+  HP: Zan 24/100, Pig 120/120
+  screen: YOUR TURN.
+  screen: ODDBALL
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  => TOTAL 19
+  screen: 19 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 11  => TOTAL 11
+  HP  PIG -11  ->  109/120
+  RESULT  YOU attack 19 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 11, dealt 11 to PIG
+  screen: 11 = 11 DAMAGE
+
+==== TURN 7: PIG ATTACKS ====
+  HP: Zan 24/100, Pig 109/120
+  ATTACK  PIG rolled d20 = 16  | bonus +20 (base +20)  => TOTAL 36
+  screen: PIG ATTACKS: 16 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 21  => TOTAL 21
+  screen: 21 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 11  | bonus +20 (base +20)  => TOTAL 31
+  HP  YOU -24  ->  0/100
+  RESULT  PIG attack 36 vs defense roll 21  =>  HIT
+  DAMAGE  roll 31, dealt 31 to YOU
+  screen: YOU TAKE 31 DAMAGE
+  screen: YOU DIED
+
+==== FIGHT OVER: DEFEAT ====
+  Turns: 7
+  Damage dealt by you: 11   Damage you took: 107
+  Final HP: Zan 0/100, Pig 109/120

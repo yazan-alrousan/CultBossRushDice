@@ -52,9 +52,22 @@ public class CombatResolver
             FightLog.NoteEffect(pair.Key, ctx.Bonus - bonusBefore, ctx.Advantage - advBefore, 0);
         }
 
-        // 2. roll the d20
-        ctx.Natural = DiceRoller.Roll(DiceRoller.D20, ctx.Advantage);
+        ConsumableInventory.BeforeRoll(ctx);
 
+        // 2. roll the d20
+        if (ctx.Advantage != 0)
+        {
+            ctx.DieA = DiceRoller.Roll(DiceRoller.D20, 0);   // plain single d20
+            ctx.DieB = DiceRoller.Roll(DiceRoller.D20, 0);   // plain single d20
+            ctx.Natural = ctx.Advantage > 0 ? Mathf.Max(ctx.DieA, ctx.DieB) : Mathf.Min(ctx.DieA, ctx.DieB);
+        }
+        else
+        {
+            ctx.Natural = DiceRoller.Roll(DiceRoller.D20, 0);
+        }
+
+        ConsumableInventory.AfterDie(ctx);
+        
         // 3. augments act after the roll (rerolls, reacting to the number)
         foreach (var pair in augments)
         {
@@ -140,7 +153,7 @@ public class CombatResolver
         outcome.MitigationRoll = roll;
 
         int incoming = outcome.DamageRoll != null ? outcome.DamageRoll.Total : 0;
-        outcome.Mitigation = Mathf.Clamp(roll.Natural / 2, 0, incoming);   // 16 -> 8, never negative
+        outcome.Mitigation = Mathf.Clamp(roll.Natural, 0, incoming);   // 8 -> 8, never negative
 
         foreach (var pair in CollectAugments(outcome.Attacker, outcome.Defender))
             pair.Key.OnMitigationRolled(outcome, pair.Value);              // heals happen here, before damage

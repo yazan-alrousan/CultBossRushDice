@@ -1,0 +1,34 @@
+FIGHT LOG  2026-12-13 08:03:46
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 10/10  rolls defense
+    bonuses: attack +11
+    weapon: Necrotic Skull
+    augments:
+      - Blessed : +5 bonus to offensive rolls.
+      - Cripple: On a succesful hit where the natural attack roll is even, reduce the enemy's next attack by -2. If the natural attack roll is odd, stack the debuff for the next time you roll an even.
+      - Finesse: On a damage roll of 6 or less, reroll and take the higher result.
+      - Indomitable: On death, reserruct with 1 HP and 2 attacks.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 19  => TOTAL 19
+  INITIATIVE  PIG rolled d20 = 20  => TOTAL 20
+  screen: YOU ROLLED 19.  PIG ROLLED 20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 10/10, Pig 120/120
+  ATTACK  PIG rolled d20 = 17  => TOTAL 17
+  screen: PIG ATTACKS: 17
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 4  => TOTAL 4
+  screen: 4 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 12  => TOTAL 12
+  HP  YOU -10  ->  0/10
+  RESULT  PIG attack 17 vs defense roll 4  =>  HIT
+  DAMAGE  roll 12, dealt 12 to YOU
+  screen: YOU TAKE 12 DAMAGE

@@ -1,0 +1,85 @@
+FIGHT LOG  2026-12-13 08:10:19
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 20/20  rolls defense
+    bonuses: attack +11
+    weapon: Necrotic Skull
+    augments:
+      - Blessed : +5 bonus to offensive rolls.
+      - Cripple: On a succesful hit where the natural attack roll is even, reduce the enemy's next attack by -2. If the natural attack roll is odd, stack the debuff for the next time you roll an even.
+      - Finesse: On a damage roll of 6 or less, reroll and take the higher result.
+      - Indomitable: On death, reserruct with 1 HP and 2 attacks.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: initiative +20, attack +20, damage +20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 9  => TOTAL 9
+  INITIATIVE  PIG rolled d20 = 11  | bonus +20 (base +20)  => TOTAL 31
+  screen: YOU ROLLED 9.  PIG ROLLED 11 +20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 20/20, Pig 120/120
+  ATTACK  PIG rolled d20 = 17  | bonus +20 (base +20)  => TOTAL 37
+  screen: PIG ATTACKS: 17 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 10  => TOTAL 10
+  screen: 10 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 1  | bonus +20 (base +20)  => TOTAL 21
+  HP  YOU -20  ->  0/20
+  RESULT  PIG attack 37 vs defense roll 10  =>  HIT
+  DAMAGE  roll 21, dealt 21 to YOU
+  screen: YOU TAKE 21 DAMAGE
+  HP  YOU +1  ->  1/20
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 1/20, Pig 120/120
+  augment state (YOU): Indomitable=1
+  screen: INDOMITABLE YOUR TURN.
+  ATTACK  YOU rolled d20 = 16  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 27
+  screen: 16 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 16  | bonus +9  => TOTAL 25
+  HP  PIG -25  ->  95/120
+  RESULT  YOU attack 27 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 25, dealt 25 to PIG
+  screen: 16 +6 (NECROSIS) +3 (RITUAL) = 25 DAMAGE
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 1/20, Pig 95/120
+  augment state (YOU): Cripple=100, Indomitable=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 18  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 29
+  screen: 18 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 20  | bonus +9  => TOTAL 29
+  HP  PIG -29  ->  66/120
+  RESULT  YOU attack 29 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 29, dealt 29 to PIG
+  screen: 20 +6 (NECROSIS) +3 (RITUAL) = 29 DAMAGE
+
+==== TURN 4: PIG ATTACKS ====
+  HP: Zan 1/20, Pig 66/120
+  augment state (YOU): Cripple=200, Indomitable=1
+  ATTACK  PIG rolled d20 = 1  | bonus +16 (base +20)  => TOTAL 17  (NATURAL 1)
+  screen: PIG ATTACKS: 1 +16 (CRIPPLED)
+  RESULT  PIG attack 17 vs defense roll skipped  =>  CRITICAL FAIL (auto-miss)
+  screen: MISS
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 1/20, Pig 66/120
+  augment state (YOU): Indomitable=1
+  screen: YOUR TURN.
+  screen: SKIP
+  HP  YOU -1  ->  0/20
+  screen: OFFERING -10 HP
+  screen: YOU DIED
+
+==== FIGHT OVER: DEFEAT ====
+  Turns: 5
+  Damage dealt by you: 54   Damage you took: 21
+  Final HP: Zan 0/20, Pig 66/120

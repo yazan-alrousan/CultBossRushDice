@@ -1,0 +1,187 @@
+FIGHT LOG  2026-12-13 03:20:05
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: defense +2
+    weapon: Kris Dagger
+    augments:
+      - Withstand: Only when at half HP. When hit, roll to mitigate damage and reduce the damage taken by half of your mitigation roll. On an even roll, gain a +5 to your next attack and damage roll. On an odd roll, gain 10 HP.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: attack +20, damage +10
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 17  => TOTAL 17
+  INITIATIVE  PIG rolled d20 = 12  => TOTAL 12
+  screen: YOU ROLLED 17.  PIG ROLLED 12.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 ATTACK ROLL
+  RESULT  YOU attack 8 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 2: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 7  | bonus +20 (base +20)  => TOTAL 27
+  screen: PIG ATTACKS: 7 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 18  | bonus +2 (Withstand +2)  => TOTAL 20
+  screen: 18 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 17  | bonus +10 (base +10)  => TOTAL 27
+  HP  YOU -27  ->  73/100
+  RESULT  PIG attack 27 vs defense roll 20  =>  HIT
+  DAMAGE  roll 27, dealt 27 to YOU
+  screen: YOU TAKE 27 DAMAGE
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 73/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 9  => TOTAL 9
+  screen: 9 ATTACK ROLL
+  RESULT  YOU attack 9 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 4: PIG ATTACKS ====
+  HP: Zan 73/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 15  | bonus +20 (base +20)  => TOTAL 35
+  screen: PIG ATTACKS: 15 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 2  | bonus +2 (Withstand +2)  => TOTAL 4
+  screen: 2 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 3  | bonus +10 (base +10)  => TOTAL 13
+  HP  YOU -13  ->  60/100
+  RESULT  PIG attack 35 vs defense roll 4  =>  HIT
+  DAMAGE  roll 13, dealt 13 to YOU
+  screen: YOU TAKE 13 DAMAGE
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 60/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 15  => TOTAL 15
+  screen: 15 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 20  | bonus +9  => TOTAL 29
+  HP  PIG -29  ->  91/120
+  RESULT  YOU attack 15 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 29, dealt 29 to PIG
+  screen: 20 +6 (STAB) +3 (SHARPEN) = 29 DAMAGE
+
+==== TURN 6: PIG ATTACKS ====
+  HP: Zan 60/100, Pig 91/120
+  ATTACK  PIG rolled d20 = 14  | bonus +20 (base +20)  => TOTAL 34
+  screen: PIG ATTACKS: 14 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 13  | bonus +2 (Withstand +2)  => TOTAL 15
+  screen: 13 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 12  | bonus +10 (base +10)  => TOTAL 22
+  HP  YOU -22  ->  38/100
+  RESULT  PIG attack 34 vs defense roll 15  =>  HIT
+  DAMAGE  roll 22, dealt 22 to YOU
+  screen: YOU TAKE 22 DAMAGE
+
+==== TURN 7: YOUR ATTACK ====
+  HP: Zan 38/100, Pig 91/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 10  => TOTAL 10
+  screen: 10 ATTACK ROLL
+  RESULT  YOU attack 10 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 8: PIG ATTACKS ====
+  HP: Zan 38/100, Pig 91/120
+  ATTACK  PIG rolled d20 = 5  | bonus +20 (base +20)  => TOTAL 25
+  screen: PIG ATTACKS: 5 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 15  | bonus +2 (Withstand +2)  => TOTAL 17
+  screen: 15 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 1  | bonus +10 (base +10)  => TOTAL 11
+  screen: 11 DAMAGE
+  screen: ROLL MITIGATION
+  MITIGATION  YOU rolled d20 = 1  => TOTAL 1
+  HP  YOU +10  ->  48/100
+  screen: 1 MITIGATION
+  screen: 10 DAMAGE
+  screen: ODD ROLL +10 HP
+  HP  YOU -10  ->  38/100
+  RESULT  PIG attack 25 vs defense roll 17  =>  HIT
+  DAMAGE  roll 11, mitigated -1, dealt 10 to YOU
+
+==== TURN 9: YOUR ATTACK ====
+  HP: Zan 38/100, Pig 91/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 13  => TOTAL 13
+  screen: 13 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 2  | bonus +2  => TOTAL 4
+  HP  PIG -4  ->  87/120
+  RESULT  YOU attack 13 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 4, dealt 4 to PIG
+  screen: 2 +2 (BLEED) = 4 DAMAGE (BLEED)
+
+==== TURN 10: PIG ATTACKS ====
+  HP: Zan 38/100, Pig 87/120
+  ATTACK  PIG rolled d20 = 2  | bonus +20 (base +20)  => TOTAL 22
+  screen: PIG ATTACKS: 2 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 16  | bonus +2 (Withstand +2)  => TOTAL 18
+  screen: 16 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 13  | bonus +10 (base +10)  => TOTAL 23
+  screen: 23 DAMAGE
+  screen: ROLL MITIGATION
+  MITIGATION  YOU rolled d20 = 2  => TOTAL 2
+  screen: 2 MITIGATION
+  screen: 21 DAMAGE
+  screen: EVEN ROLL +5 ATK&DMG
+  HP  YOU -21  ->  17/100
+  RESULT  PIG attack 22 vs defense roll 18  =>  HIT
+  DAMAGE  roll 23, mitigated -2, dealt 21 to YOU
+
+==== TURN 11: YOUR ATTACK ====
+  HP: Zan 17/100, Pig 87/120
+  augment state (YOU): Withstand=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 9  | bonus +5  => TOTAL 14
+  screen: 9 +5 (WITHSTAND) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  | bonus +7  => TOTAL 8
+  HP  PIG -8  ->  79/120
+  RESULT  YOU attack 14 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 8, dealt 8 to PIG
+  screen: 1 +2 (BLEED) +5 = 8 DAMAGE
+
+==== TURN 12: PIG ATTACKS ====
+  HP: Zan 17/100, Pig 79/120
+  ATTACK  PIG rolled d20 = 11  | bonus +20 (base +20)  => TOTAL 31
+  screen: PIG ATTACKS: 11 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 6  | bonus +2 (Withstand +2)  => TOTAL 8
+  screen: 6 +2 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 19  | bonus +10 (base +10)  => TOTAL 29
+  screen: 29 DAMAGE
+  screen: ROLL MITIGATION
+  MITIGATION  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 MITIGATION
+  screen: 21 DAMAGE
+  screen: EVEN ROLL +5 ATK&DMG
+  HP  YOU -17  ->  0/100
+  RESULT  PIG attack 31 vs defense roll 8  =>  HIT
+  DAMAGE  roll 29, mitigated -8, dealt 21 to YOU
+  screen: YOU DIED
+
+==== FIGHT OVER: DEFEAT ====
+  Turns: 12
+  Damage dealt by you: 41   Damage you took: 114
+  Final HP: Zan 0/100, Pig 79/120

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Runs one fight ON SCREEN: turn order, the roll button, messages, HP bars.
@@ -29,6 +30,11 @@ public class BattleManager : MonoBehaviour
     public TMP_Text rollButtonLabel;
     public RectTransform enemyImage;
 
+    [Header("Logs above the health bar")]
+    public TMP_Text critLog;
+    public TMP_Text diceLog;
+    public TMP_Text riseLog;
+
     [Header("Hooks (augment picker, scene loading...)")]
     public UnityEvent onVictory;
     public UnityEvent onDefeat;
@@ -42,8 +48,35 @@ public class BattleManager : MonoBehaviour
     // ---- weapon abilities ----
     public int SelectedAbility { get; private set; }         // 0 = primary, 1 = secondary
     int lockedAbility;                                       // the ability chosen when Roll Attack was pressed
-    public int skipCooldownTurns = 3;   // you can skip once every 3 attack turns
-    int skipCooldown;                   // attack turns left before Skip is available again
+    public int skipCooldownTurns = 3;                        // you can skip once every 3 attack turns
+    int skipCooldown;                                        // attack turns left before Skip is available again
+    bool loopEndPending;   // the enemy attacked, so the turn loop ends when the player's turn starts
+    bool rollBlocked;                                        // true while the Risktaker prompt is waiting for a choice
+
+    public void SetRollBlocked(bool blocked)
+    {
+        rollBlocked = blocked;
+        if (rollButton != null) rollButton.interactable = !blocked;
+    }
+
+    public void UseConsumable(int index)
+    {
+        if (state == State.Busy || state == State.Over) return;   // only while a roll is being asked for
+
+        string msg = ConsumableInventory.Use(index, player);
+        if (msg == null) return;
+
+        RefreshBars();
+        StartCoroutine(ConsumableMessage(msg));
+    }
+
+    IEnumerator ConsumableMessage(string msg)
+    {
+        string previous = message != null ? message.text : "";
+        Say(msg);
+        yield return new WaitForSeconds(MessageDelay);
+        if (message != null && message.text == msg) Say(previous);   // restore the prompt unless something else was said
+    }
     public void SelectAbility(int index)
     {
         SelectedAbility = Mathf.Clamp(index, 0, 1);
@@ -59,7 +92,7 @@ public class BattleManager : MonoBehaviour
         skipCooldown = skipCooldownTurns;             // start the cooldown
         state = State.Busy;
         HideRollIcon();
-        if (RollStarted != null) RollStarted();       // slides the Risktaker button away
+        if (RollStarted != null) RollStarted();       // slides the Risktaker prompt away
         if (PromptChanged != null) PromptChanged(false, false);
         if (rollButton != null) rollButton.gameObject.SetActive(false);
         StartCoroutine(SkipRoutine());
@@ -71,11 +104,13 @@ public class BattleManager : MonoBehaviour
         foreach (var u in player.WeaponUpgrades)
         {
             if (u == null) continue;                  // empty slot in Starting Upgrades
-            string note = u.OnSkip(player);           // Brace
+            string note = u.OnSkip(player);           // Brace, Immolate
             if (note != null) yield return SayThen(note);
         }
+        RefreshBars();
+        if (CheckFightOver()) yield break;   // Offering can kill you (Indomitable still revives)
         AfterPlayerAttack();
-    }
+    }   
 
     // ---- state ----
     enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, PlayerMitigation, Busy, Over }
@@ -118,7 +153,10 @@ public class BattleManager : MonoBehaviour
         player.BeginFight();
         enemy.BeginFight();
         skipCooldown = 0;
+        ConsumableInventory.ResetFight(player);
+        RiseStatus.Reset();
         BleedStatus.Reset();
+        BurnStatus.Reset();
         FightLog.Begin(player, enemy);
         CombatEvents.RaiseFightStarted(player, enemy);
 
@@ -159,6 +197,9 @@ public class BattleManager : MonoBehaviour
         // Ability switch and skip button only appear on the attack prompt
         bool attackPrompt = next == State.PlayerAttack;
         if (PromptChanged != null) PromptChanged(attackPrompt, attackPrompt && skipCooldown == 0);
+
+        RefreshCritLog();
+        RefreshRiseLog();
     }
 
     /// <summary>Hook this to the roll button's OnClick.</summary>
@@ -166,6 +207,7 @@ public class BattleManager : MonoBehaviour
     {
         State pressed = state;
         if (pressed == State.Busy || pressed == State.Over) return;
+        if (rollBlocked) return;
 
         state = State.Busy;
         if (PromptChanged != null) PromptChanged(false, false);
@@ -195,6 +237,7 @@ public class BattleManager : MonoBehaviour
     IEnumerator DoInitiative()
     {
         var p = resolver.RollInitiative(player, enemy);
+        ShowDice("INITIATIVE", p);
         var e = resolver.RollInitiative(enemy, player);
         Say("YOU ROLLED " + Describe(p) + ".  " + EnemyName + " ROLLED " + Describe(e) + ".");
         yield return new WaitForSeconds(RevealDelay + MessageDelay);
@@ -217,10 +260,21 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void PlayerTurn()
     {
+        if (loopEndPending) { loopEndPending = false; ConsumableInventory.EndLoop(); }
         if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
         if (PlayerSkipsTurn()) { StartCoroutine(SkipPlayerTurn()); return; }
         FightLog.Turn(true);
-        if (skipCooldown > 0) skipCooldown--;
+        if (player.OfferingAttacks > 0)
+        {
+            ExtraTurns.Player += player.OfferingAttacks;   // the extra attack(s) after this one
+            player.OfferingAttacks = 0;
+        }
+        if (player.SpeedAttacks > 0)
+        {
+            ExtraTurns.Player += player.SpeedAttacks;   // stacks with Indomitable and Offering
+            player.SpeedAttacks = 0;
+        }
+        
 
         string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
         ExtraTurns.Announcement = null;
@@ -235,13 +289,17 @@ public class BattleManager : MonoBehaviour
 
         CombatNotes.AttackSources.Clear();
         var atk = resolver.RollAttack(player, enemy);
+        ShowDice("ATTACK", atk);
+        bool immolate = player.ImmolateActive;   // guaranteed crit
+        player.ImmolateActive = false;           // used up by this attack
         bool paralyzed = PlayerGuaranteedHit();
-        bool autoResult = atk.IsCrit || atk.IsCritFail || paralyzed;
+        bool autoResult = atk.IsCrit || atk.IsCritFail || paralyzed || immolate;
         var def = autoResult ? null : resolver.RollDefense(enemy, player);
         var outcome = resolver.ResolveHit(player, enemy, atk, def);
         if (paralyzed) { outcome.Hit = true; outcome.CritFail = false; }
+        if (immolate) { outcome.Hit = true; outcome.Crit = true; outcome.CritFail = false; }
 
-        Say(DescribeAttack(atk) + " ATTACK ROLL" + (paralyzed ? " (PARALYZED)" : ""));
+        Say(DescribeAttack(atk) + " ATTACK ROLL" + (paralyzed ? " (PARALYZED)" : "") + (immolate ? " (IMMOLATE)" : ""));
         yield return new WaitForSeconds(RevealDelay);
 
         if (outcome.Hit)
@@ -265,9 +323,26 @@ public class BattleManager : MonoBehaviour
 
         var ability = player.Weapon != null ? player.Weapon.GetAbility(lockedAbility) : null;
         int abilityBonus = ability != null ? ability.GetDamageBonus() : 0;
-        player.AbilityDamageBonus = abilityBonus;
+
+        int upgradeBonus = 0;
+        string upgradeText = "";
+        foreach (var u in player.WeaponUpgrades)
+        {
+            if (u == null) continue;
+            int v = u.GetDamageBonus(ability);
+            if (v == 0) continue;
+            upgradeBonus += v;
+            string uName = string.IsNullOrEmpty(u.displayName) ? u.name : u.displayName;
+            upgradeText += " +" + v + " (" + uName.ToUpper() + ")";
+        }
+
+        player.AbilityDamageBonus = abilityBonus + upgradeBonus;
         var dmg = resolver.RollDamage(pendingOutcome);
         player.AbilityDamageBonus = 0;
+        ShowDice("DAMAGE", dmg);
+
+        int riseBonus = ability != null ? ability.GetBonusAfterRoll(dmg, player) : 0;
+        if (riseBonus != 0) dmg.FlatAfterMultiplier += riseBonus;
 
         // Natural roll + each bonus (source)
         string rollText = dmg.Natural.ToString();
@@ -278,6 +353,10 @@ public class BattleManager : MonoBehaviour
             rollText += " +" + abilityBonus + " (" + abilityName.ToUpper() + ")";
             listed += abilityBonus;
         }
+
+        rollText += upgradeText;
+        listed += upgradeBonus;
+
         foreach (var s in CombatNotes.DamageSources)
         {
             rollText += " " + (s.Value >= 0 ? "+" : "") + s.Value + " (" + s.Key + ")";
@@ -286,16 +365,21 @@ public class BattleManager : MonoBehaviour
         int other = dmg.Bonus - listed;                  // bonuses with no named source yet
         if (other != 0) rollText += " " + (other > 0 ? "+" : "") + other;
         if (dmg.Multiplier != 1f) rollText += " x" + dmg.Multiplier;
+        if (riseBonus != 0) rollText += " +" + riseBonus + " (RISE)";
+        int otherFlat = dmg.FlatAfterMultiplier - riseBonus;
+        if (otherFlat != 0)
+            rollText += " " + (otherFlat > 0 ? "+" : "") + otherFlat + " (" + (dmg.FlatAfterLabel ?? "PENALTY") + ")";
 
         resolver.ApplyOutcome(pendingOutcome);
         string abilityTag = ability != null ? ability.OnHit(pendingOutcome, player, enemy) : null;
         RefreshBars();
+        RefreshRiseLog();   // after OnHit, so a new Rise stack shows immediately
 
         string tag = CombatNotes.FinesseTriggered ? " (FINESSE)" : "";
         CombatNotes.FinesseTriggered = false;
         Say(rollText + " = " + dmg.Total + " DAMAGE" + tag + (abilityTag != null ? " (" + abilityTag + ")" : ""));
         if (pendingOutcome.DamageDealt > 0 && enemyImage != null) yield return StartCoroutine(Shake());
-        yield return new WaitForSeconds(MessageDelay);
+        yield return WaitForClick();   // the damage line stays until you click
 
         if (CombatNotes.Pending != null)
         {
@@ -315,6 +399,7 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator EnemyTurnRoutine()
     {
+        loopEndPending = true;
         // Bleed tick: start of the enemy's turn, before it does anything
         int tick = BleedStatus.StartOfTurn();
         if (tick > 0)
@@ -322,6 +407,15 @@ public class BattleManager : MonoBehaviour
             enemy.TakeDamage(tick);
             RefreshBars();
             yield return SayThen("BLEED " + tick);
+            if (CheckFightOver()) yield break;
+        }
+
+        int burn = BurnStatus.StartOfTurn();
+        if (burn > 0)
+        {
+            enemy.TakeDamage(burn);
+            RefreshBars();
+            yield return SayThen("BURN " + burn);
             if (CheckFightOver()) yield break;
         }
 
@@ -360,11 +454,14 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator DoPlayerDefense()
     {
+        if (skipCooldown > 0) skipCooldown--;   // each enemy attack counts as one defense turn
+        
         bool braced = player.BraceActive;   // guaranteed block: no defense roll, even against a crit
         player.BraceActive = false;         // used up by this attack
 
         bool autoResult = pendingEnemyAttack.IsCrit || pendingEnemyAttack.IsCritFail;
         var def = (autoResult || braced) ? null : resolver.RollDefense(player, enemy);
+        if (def != null) { ShowDice("DEFENSE", def); player.NextDefenseBonus = 0; }   // Bulwark is used by the defense roll
         var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
         if (braced) { outcome.Hit = false; outcome.Crit = false; }
 
@@ -379,6 +476,8 @@ public class BattleManager : MonoBehaviour
             yield return new WaitForSeconds(RevealDelay);
         }
 
+        bool held = false;
+
         if (outcome.Hit)
         {
             yield return SayThen(outcome.Crit ? "CRITICAL HIT" : "HIT");
@@ -387,13 +486,14 @@ public class BattleManager : MonoBehaviour
             if (PlayerCanMitigate())
             {
                 incomingOutcome = outcome;
-                yield return SayThen(outcome.DamageRoll.Total + " DAMAGE");
-                Say("ROLL MITIGATION");
+                yield return SayHold(outcome.DamageRoll.Total + " DAMAGE");   // stays until click
+                Say("ROLL MITIGATION");                                       // goes away on roll, as before
                 AskForRoll("Roll Mitigation", State.PlayerMitigation);
                 yield break;
             }
 
-            FinishEnemyHit(outcome);
+            yield return FinishEnemyHit(outcome);
+            held = true;
         }
         else
         {
@@ -415,35 +515,39 @@ public class BattleManager : MonoBehaviour
                 Say("BLEED " + bleedDamage);
             }
         }
-        yield return new WaitForSeconds(MessageDelay);
+        if (!held) yield return new WaitForSeconds(MessageDelay);
 
         if (CheckFightOver()) yield break;
         PlayerTurn();
     }
+
     IEnumerator DoPlayerMitigation()
     {
         var outcome = incomingOutcome;
-        var roll = resolver.RollMitigation(outcome);   // augments (heal) react here, before damage lands
+        var roll = resolver.RollMitigation(outcome);   // heals happen here, before damage lands
         RefreshBars();
 
         string note = "";
         if (CombatNotes.Pending != null) { note = CombatNotes.Pending; CombatNotes.Pending = null; }
-        yield return SayThen(outcome.Mitigation + " BLOCKED");
+
+        yield return SayThen(roll.Natural + " MITIGATION");
+        int reduced = Mathf.Max(0, outcome.DamageRoll.Total - outcome.Mitigation);
+        yield return SayHold(reduced + " DAMAGE");
         if (note != "") yield return SayThen(note);
 
-        FinishEnemyHit(outcome);
+        resolver.ApplyOutcome(outcome);     // applies the reduced damage
+        RefreshBars();
         incomingOutcome = null;
-        yield return new WaitForSeconds(MessageDelay);
 
         if (CheckFightOver()) yield break;
         PlayerTurn();
     }
 
-    void FinishEnemyHit(AttackOutcome outcome)
+    IEnumerator FinishEnemyHit(AttackOutcome outcome)
     {
         resolver.ApplyOutcome(outcome);
         RefreshBars();
-        Say("YOU TAKE " + outcome.DamageDealt + " DAMAGE");
+        yield return SayHold("YOU TAKE " + outcome.DamageDealt + " DAMAGE");
     }
 
     bool PlayerForcesMiss()
@@ -495,7 +599,10 @@ public class BattleManager : MonoBehaviour
         if (player.IsDead && player.TryRevive()) RefreshBars();
         if (!enemy.IsDead && !player.IsDead) return false;
         state = State.Over;
+        ConsumableInventory.ResetFight(player);
+        RiseStatus.Reset();
         BleedStatus.Reset();
+        BurnStatus.Reset();
         bool won = enemy.IsDead && !player.IsDead;
 
         player.EndFight(won);
@@ -531,13 +638,81 @@ public class BattleManager : MonoBehaviour
         yield return new WaitForSeconds(MessageDelay);
     }
 
+    // Shows the message and keeps it until the player clicks anywhere.
+    IEnumerator SayHold(string text)
+    {
+        Say(text);
+        yield return WaitForClick();
+    }
+
+    IEnumerator WaitForClick()
+    {
+        yield return null;   // skip the frame of the click that triggered this
+        while (true)
+        {
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) yield break;
+            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame) yield break;
+            yield return null;
+        }
+    }
+
+    void RefreshRiseLog()
+    {
+        if (riseLog == null) return;
+        if (player == null) return;
+
+        // Only show it while the player's weapon uses Rise, or while stacks exist
+        bool usesRise = RiseStatus.Stacks > 0
+            || (player.Weapon != null
+                && ((player.Weapon.primary != null && player.Weapon.primary is Rise)
+                 || (player.Weapon.secondary != null && player.Weapon.secondary is Rise)));
+
+        if (!usesRise)
+        {
+            riseLog.text = "";
+            return;
+        }
+
+        riseLog.text = "RISE: " + RiseStatus.Stacks;
+            
+    }
+
+    void RefreshCritLog()
+    {
+        if (critLog == null || player == null) return;
+
+        int threshold = 20;
+        string notes = "";
+        foreach (var a in player.Inventory.All())
+        {
+            threshold += a.GetCritShift(player);
+            string n = a.GetCritNote(player);
+            if (n != null) notes += "\n" + n;
+        }
+        threshold += ConsumableInventory.CritShift;
+        threshold = Mathf.Max(2, threshold);
+
+        critLog.text = "CRIT: " + threshold + (threshold < 20 ? "+" : "") + notes;
+    }
+
+    void ShowDice(string label, RollContext r)
+    {
+        if (diceLog == null || r == null) return;
+
+        if (r.DieA == 0) { diceLog.text = label + ": " + r.Natural; return; }
+
+        diceLog.text = label + (r.Advantage > 0 ? " ADV" : " DISADV") + ": "
+                     + r.DieA + " | " + r.DieB + "\nKEPT " + r.Natural;
+    }
+
     void RefreshBars()
     {
         if (enemyBar != null) { enemyBar.maxValue = enemy.MaxHP; enemyBar.value = enemy.CurrentHP; }
         if (playerBar != null) { playerBar.maxValue = player.MaxHP; playerBar.value = player.CurrentHP; }
+        RefreshCritLog();
+        RefreshRiseLog();
     }
 
-    /// <summary>Minimal roll text: "14", "14 +5", "14 ADV", "14 DISADV", "14 REROLL".</summary>
     /// <summary>"14 +5 (BLESSED) +2 (FINESSE) +5 (VANISH)": natural roll, then each bonus with its source.</summary>
     string DescribeAttack(RollContext r)
     {
@@ -577,6 +752,8 @@ public class BattleManager : MonoBehaviour
     {
         return " " + (value >= 0 ? "+" : "") + value + " (" + source + ")";
     }
+
+    /// <summary>Minimal roll text: "14", "14 +5", "14 ADV", "14 DISADV", "14 REROLL".</summary>
     string Describe(RollContext r)
     {
         if (r == null) return "-";

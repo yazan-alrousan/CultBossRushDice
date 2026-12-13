@@ -1,0 +1,33 @@
+FIGHT LOG  2026-12-13 03:13:03
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: defense +11
+    weapon: Kris Dagger
+    augments:
+      - Evasive: +5 to defense rolls
+      - Riposte: On dodge, redirect half of the damage you would've taken.
+      - Withstand: When hit, roll to mitigate damage and reduce the damage taken by half of your mitigation roll. On an even roll, gain a +5 to your next attack and damage roll. On an odd roll, gain 10 HP.
+      - Vanish: On dodge, blink from existence and guarantee a dodge on the next turn and a +5 bonus to damage.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: attack +20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 12  => TOTAL 12
+  INITIATIVE  PIG rolled d20 = 9  => TOTAL 9
+  screen: YOU ROLLED 12.  PIG ROLLED 9.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 15  => TOTAL 15
+  screen: 15 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 10  | bonus +6  => TOTAL 16
+  HP  PIG -16  ->  104/120
+  RESULT  YOU attack 15 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 16, dealt 16 to PIG
+  screen: 10 +6 (STAB) = 16 DAMAGE

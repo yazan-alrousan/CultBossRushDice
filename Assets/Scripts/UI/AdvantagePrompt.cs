@@ -2,13 +2,15 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Slides up when the player has Risktaker AND it is the first roll of a turn.
+// Slides up on the first roll of a round when the player has Risktaker.
+// The roll button stays locked until ADVANTAGE or -3 is chosen.
 public class AdvantagePrompt : MonoBehaviour
 {
     public BattleManager battle;
-    public Button button;
-    public float shownY = 120f;      // anchoredPosition.y when visible
-    public float hiddenY = -150f;    // below the screen edge
+    public Button advantageButton;   // "ADVANTAGE"
+    public Button penaltyButton;     // "-3"
+    public float shownY = 120f;
+    public float hiddenY = -150f;
     public float slideTime = 0.25f;
 
     RectTransform rt;
@@ -23,21 +25,29 @@ public class AdvantagePrompt : MonoBehaviour
     void Start()
     {
         battle.RollPrompted += OnRollPrompted;
-        battle.RollStarted += SlideDown;
-        if (button != null) button.onClick.AddListener(OnClicked);
+        battle.RollStarted += OnRollStarted;
+        if (advantageButton != null) advantageButton.onClick.AddListener(() => Choose(true));
+        if (penaltyButton != null) penaltyButton.onClick.AddListener(() => Choose(false));
     }
 
     void OnDestroy()
     {
         if (battle == null) return;
         battle.RollPrompted -= OnRollPrompted;
-        battle.RollStarted -= SlideDown;
+        battle.RollStarted -= OnRollStarted;
     }
 
     void OnRollPrompted(bool firstRollOfTurn)
     {
-        if (firstRollOfTurn && CanShow()) SlideTo(shownY);
-        else SlideTo(hiddenY);
+        bool show = firstRollOfTurn && CanShow();
+        battle.SetRollBlocked(show);          // can't roll until a choice is made
+        SlideTo(show ? shownY : hiddenY);
+    }
+
+    void OnRollStarted()
+    {
+        battle.SetRollBlocked(false);
+        SlideTo(hiddenY);
     }
 
     bool CanShow()
@@ -51,18 +61,17 @@ public class AdvantagePrompt : MonoBehaviour
         return false;
     }
 
-    void OnClicked()
+    void Choose(bool advantage)
     {
         foreach (var a in RunState.Inventory.Augments)
         {
             var risk = a as Risktaker;
-            if (risk != null) risk.Activate(RunState.Player);
+            if (risk != null) risk.Activate(RunState.Player, advantage);
         }
+        battle.SetRollBlocked(false);
         SlideTo(hiddenY);
     }
-    
-    void SlideDown() { SlideTo(hiddenY); }
-    
+
     void SlideTo(float y)
     {
         if (slide != null) StopCoroutine(slide);

@@ -1,15 +1,14 @@
 using UnityEngine;
 
-// Base class for weapon upgrades (Brace, Sharpen...).
 public abstract class WeaponUpgrade : ScriptableObject
 {
     public string displayName;
     [TextArea] public string description;
     public Sprite icon;
 
-    // Flat bonus added to every damage roll made with this weapon.
-    public virtual int GetDamageBonus() { return 0; }
-
-    // Called when the player skips their attack turn. Return a message to show, or null.
-    public virtual string OnSkip(Combatant owner) { return null; }
+    public virtual string OnSkip(Combatant owner) { return null; }                    // Brace
+    public virtual int GetDamageBonus(WeaponAbility ability) { return 0; }           // Sharpen
+    public virtual int GetBleedTurnsBonus() { return 0; }                            // Sharpen
+    public virtual int GetBurnTurnsBonus() { return 0; }   // Engulf
+    public virtual int GetRiseStacksBonus() { return 0; }   // Ritual
 }

@@ -9,33 +9,39 @@ public class Bleed : WeaponAbility
 
     public override string OnHit(AttackOutcome outcome, Combatant owner, Combatant target)
     {
-        BleedStatus.Apply();
+        if (BleedStatus.Active) return null;   // already bleeding: just the normal damage, no tag
+
+        int turns = BleedStatus.BaseDuration;
+        foreach (var u in owner.WeaponUpgrades)
+            if (u != null) turns += u.GetBleedTurnsBonus();   // Sharpen: +1
+
+        BleedStatus.Apply(turns);
         return "BLEED";
     }
 }
 
-// Bleed status on the enemy. Static, like ExtraTurns. One enemy per fight.
 public static class BleedStatus
 {
     public const int InstantDamage = 5;
     public const int TickDamage = 3;
-    public const int Duration = 2;     // enemy attack turns
+    public const int BaseDuration = 2;
 
     public static int TurnsLeft;
-    static bool canTrigger;    // the 5 damage is available (reset whenever the bleed is applied or refreshed)
-    static bool pendingTick;   // the 5 happened, so the 3 is due at the start of the next turn
+    static int duration = BaseDuration;   // set when applied, reused by the refresh
+    static bool canTrigger;
+    static bool pendingTick;
 
     public static bool Active { get { return TurnsLeft > 0; } }
 
-    public static void Reset() { TurnsLeft = 0; canTrigger = false; pendingTick = false; }
+    public static void Reset() { TurnsLeft = 0; canTrigger = false; pendingTick = false; duration = BaseDuration; }
 
-    public static void Apply()
+    public static void Apply(int turns)
     {
-        TurnsLeft = Duration;
+        duration = turns;
+        TurnsLeft = turns;
         canTrigger = true;
     }
 
-    // Start of an enemy turn, before it attacks. Returns the 3 damage, or 0.
     public static int StartOfTurn()
     {
         if (!Active || !pendingTick) return 0;
@@ -43,7 +49,6 @@ public static class BleedStatus
         return TickDamage;
     }
 
-    // The enemy was paralyzed: the turn is used up, but nothing can be missed.
     public static void OnEnemySkipped()
     {
         if (!Active) return;
@@ -51,7 +56,6 @@ public static class BleedStatus
         if (TurnsLeft <= 0) { TurnsLeft = 0; pendingTick = false; }
     }
 
-    // After the enemy's attack resolves. Returns the instant 5 damage, or 0.
     public static int OnEnemyAttack(bool missed)
     {
         if (!Active) return 0;
@@ -63,14 +67,16 @@ public static class BleedStatus
         {
             if (canTrigger)
             {
+                // first miss of this bleed (or of a refreshed bleed): the 5 damage
                 canTrigger = false;
                 damage = InstantDamage;
                 pendingTick = TurnsLeft > 0;      // the 3 only follows if a turn remains
             }
-            else if (TurnsLeft == 0)
+            else
             {
-                TurnsLeft = Duration;             // missed on the last turn again: refresh
-                canTrigger = true;
+                // a miss after the 5 already happened: refresh the bleed
+                TurnsLeft = duration;             // full length again (3 with Sharpen)
+                canTrigger = true;                // the next miss deals the 5 again
             }
         }
 

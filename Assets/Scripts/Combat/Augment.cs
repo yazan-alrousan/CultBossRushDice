@@ -62,4 +62,7 @@ public abstract class Augment : ScriptableObject
 
     /// <summary>The moment the augment leaves the inventory.</summary>
     public virtual void OnRemoved(Combatant owner) { }
+
+    public virtual int GetCritShift(Combatant owner) { return 0; }                 // negative = easier to crit
+    public virtual string GetCritNote(Combatant owner) { return null; }           // extra info for the crit log
 }
