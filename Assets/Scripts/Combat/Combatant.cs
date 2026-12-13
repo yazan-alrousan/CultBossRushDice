@@ -16,6 +16,7 @@ public class Combatant
     public int AbilityDamageBonus;   // set by BattleManager only while the player's damage roll is made
     public int NextDefenseBonus;     // Brace: bonus to the next defense roll, cleared by BattleManager
     public List<WeaponUpgrade> WeaponUpgrades = new List<WeaponUpgrade>();
+    public int OfferingAttacks;   // Offering: extra attacks owed on the next player turn
     public bool BraceActive;   // Brace: the next enemy attack is automatically blocked
     public bool ImmolateActive;   // Immolate: the next attack is a guaranteed critical hit
     public WeaponData Weapon;
@@ -113,6 +114,7 @@ public class Combatant
         ImmolateActive = false;
         counters.Clear();
         foreach (var a in new List<Augment>(Inventory.All())) a.OnFightStart(this);
+        OfferingAttacks = 0;
     }
 
     public void EndFight(bool won)

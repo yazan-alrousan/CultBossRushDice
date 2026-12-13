@@ -1,0 +1,165 @@
+FIGHT LOG  2026-12-13 08:07:51
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 20/20  rolls defense
+    bonuses: attack +11
+    weapon: Necrotic Skull
+    augments:
+      - Blessed : +5 bonus to offensive rolls.
+      - Cripple: On a succesful hit where the natural attack roll is even, reduce the enemy's next attack by -2. If the natural attack roll is odd, stack the debuff for the next time you roll an even.
+      - Finesse: On a damage roll of 6 or less, reroll and take the higher result.
+      - Indomitable: On death, reserruct with 1 HP and 2 attacks.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: initiative -20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 5  => TOTAL 5
+  INITIATIVE  PIG rolled d20 = 15  | bonus -20 (base -20)  => TOTAL -5
+  screen: YOU ROLLED 5.  PIG ROLLED 15 -20.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 20/20, Pig 120/120
+  screen: YOUR TURN.
+  screen: SKIP
+  HP  YOU -10  ->  10/20
+  screen: OFFERING -10 HP
+
+==== TURN 2: PIG ATTACKS ====
+  HP: Zan 10/20, Pig 120/120
+  ATTACK  PIG rolled d20 = 11  => TOTAL 11
+  screen: PIG ATTACKS: 11
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 20  => TOTAL 20
+  screen: 20 DEFENSE ROLL
+  RESULT  PIG attack 11 vs defense roll 20  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 10/20, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 19
+  screen: 8 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 13  | bonus +9  => TOTAL 22
+  HP  PIG -22  ->  98/120
+  RESULT  YOU attack 19 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 22, dealt 22 to PIG
+  screen: 13 +6 (NECROSIS) +3 (RITUAL) = 22 DAMAGE
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 10/20, Pig 98/120
+  augment state (YOU): Cripple=100
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 12  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 23
+  screen: 12 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 18  | bonus +9  => TOTAL 27
+  HP  PIG -27  ->  71/120
+  RESULT  YOU attack 23 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 27, dealt 27 to PIG
+  screen: 18 +6 (NECROSIS) +3 (RITUAL) = 27 DAMAGE
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 10/20, Pig 71/120
+  augment state (YOU): Cripple=200
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 7  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 18
+  screen: 7 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 19  | bonus +9  => TOTAL 28
+  HP  PIG -28  ->  43/120
+  RESULT  YOU attack 18 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 28, dealt 28 to PIG
+  screen: 19 +6 (NECROSIS) +3 (RITUAL) = 28 DAMAGE
+
+==== TURN 6: PIG ATTACKS ====
+  HP: Zan 10/20, Pig 43/120
+  augment state (YOU): Cripple=201
+  ATTACK  PIG rolled d20 = 13  | bonus -4  => TOTAL 9
+  screen: PIG ATTACKS: 13 -4 (CRIPPLED)
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 6  => TOTAL 6
+  screen: 6 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 4  => TOTAL 4
+  HP  YOU -4  ->  6/20
+  RESULT  PIG attack 9 vs defense roll 6  =>  HIT
+  DAMAGE  roll 4, dealt 4 to YOU
+  screen: YOU TAKE 4 DAMAGE
+
+==== TURN 7: YOUR ATTACK ====
+  HP: Zan 6/20, Pig 43/120
+  augment state (YOU): Cripple=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 12  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 23
+  screen: 12 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 7  | bonus +9  => TOTAL 16
+  HP  PIG -16  ->  27/120
+  RESULT  YOU attack 23 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 16, dealt 16 to PIG
+  screen: 7 +6 (NECROSIS) +3 (RITUAL) = 16 DAMAGE
+
+==== TURN 8: PIG ATTACKS ====
+  HP: Zan 6/20, Pig 27/120
+  augment state (YOU): Cripple=200
+  ATTACK  PIG rolled d20 = 15  | bonus -4  => TOTAL 11
+  screen: PIG ATTACKS: 15 -4 (CRIPPLED)
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 9  => TOTAL 9
+  screen: 9 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 2  => TOTAL 2
+  HP  YOU -2  ->  4/20
+  RESULT  PIG attack 11 vs defense roll 9  =>  HIT
+  DAMAGE  roll 2, dealt 2 to YOU
+  screen: YOU TAKE 2 DAMAGE
+
+==== TURN 9: YOUR ATTACK ====
+  HP: Zan 4/20, Pig 27/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 2  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 13
+  screen: 2 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 11  | bonus +9  => TOTAL 20
+  HP  PIG -20  ->  7/120
+  RESULT  YOU attack 13 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 20, dealt 20 to PIG
+  screen: 11 +6 (NECROSIS) +3 (RITUAL) = 20 DAMAGE
+
+==== TURN 10: PIG ATTACKS ====
+  HP: Zan 4/20, Pig 7/120
+  augment state (YOU): Cripple=100
+  ATTACK  PIG rolled d20 = 5  | bonus -2  => TOTAL 3
+  screen: PIG ATTACKS: 5 -2 (CRIPPLED)
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 DEFENSE ROLL
+  RESULT  PIG attack 3 vs defense roll 8  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 11: YOUR ATTACK ====
+  HP: Zan 4/20, Pig 7/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 10  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 21
+  screen: 10 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 16  => TOTAL 16
+  HP  PIG -7  ->  0/120
+  RESULT  YOU attack 21 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 16, dealt 16 to PIG
+  screen: 16 = 16 DAMAGE (RISE x2)
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 11
+  Damage dealt by you: 129   Damage you took: 6
+  Final HP: Zan 4/20, Pig 0/120

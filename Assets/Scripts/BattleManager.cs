@@ -33,6 +33,7 @@ public class BattleManager : MonoBehaviour
     [Header("Logs above the health bar")]
     public TMP_Text critLog;
     public TMP_Text diceLog;
+    public TMP_Text riseLog;
 
     [Header("Hooks (augment picker, scene loading...)")]
     public UnityEvent onVictory;
@@ -47,15 +48,15 @@ public class BattleManager : MonoBehaviour
     // ---- weapon abilities ----
     public int SelectedAbility { get; private set; }         // 0 = primary, 1 = secondary
     int lockedAbility;                                       // the ability chosen when Roll Attack was pressed
-    public int skipCooldownTurns = 3;   // you can skip once every 3 attack turns
-    int skipCooldown;
-    bool rollBlocked;   // true while the Risktaker prompt is waiting for a choice
+    public int skipCooldownTurns = 3;                        // you can skip once every 3 attack turns
+    int skipCooldown;                                        // attack turns left before Skip is available again
+    bool rollBlocked;                                        // true while the Risktaker prompt is waiting for a choice
 
     public void SetRollBlocked(bool blocked)
     {
         rollBlocked = blocked;
         if (rollButton != null) rollButton.interactable = !blocked;
-    }                   // attack turns left before Skip is available again
+    }
 
     public void SelectAbility(int index)
     {
@@ -84,11 +85,13 @@ public class BattleManager : MonoBehaviour
         foreach (var u in player.WeaponUpgrades)
         {
             if (u == null) continue;                  // empty slot in Starting Upgrades
-            string note = u.OnSkip(player);           // Brace
+            string note = u.OnSkip(player);           // Brace, Immolate
             if (note != null) yield return SayThen(note);
         }
+        RefreshBars();
+        if (CheckFightOver()) yield break;   // Offering can kill you (Indomitable still revives)
         AfterPlayerAttack();
-    }
+    }   
 
     // ---- state ----
     enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, PlayerMitigation, Busy, Over }
@@ -131,6 +134,7 @@ public class BattleManager : MonoBehaviour
         player.BeginFight();
         enemy.BeginFight();
         skipCooldown = 0;
+        RiseStatus.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
         FightLog.Begin(player, enemy);
@@ -175,6 +179,7 @@ public class BattleManager : MonoBehaviour
         if (PromptChanged != null) PromptChanged(attackPrompt, attackPrompt && skipCooldown == 0);
 
         RefreshCritLog();
+        RefreshRiseLog();
     }
 
     /// <summary>Hook this to the roll button's OnClick.</summary>
@@ -238,7 +243,12 @@ public class BattleManager : MonoBehaviour
         if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
         if (PlayerSkipsTurn()) { StartCoroutine(SkipPlayerTurn()); return; }
         FightLog.Turn(true);
-        if (skipCooldown > 0) skipCooldown--;
+        if (player.OfferingAttacks > 0)
+        {
+            ExtraTurns.Player += player.OfferingAttacks;   // the extra attack(s) after this one
+            player.OfferingAttacks = 0;
+        }
+        
 
         string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
         ExtraTurns.Announcement = null;
@@ -257,12 +267,14 @@ public class BattleManager : MonoBehaviour
         bool immolate = player.ImmolateActive;   // guaranteed crit
         player.ImmolateActive = false;           // used up by this attack
         bool paralyzed = PlayerGuaranteedHit();
-        bool autoResult = atk.IsCrit || atk.IsCritFail || paralyzed || immolate;        var def = autoResult ? null : resolver.RollDefense(enemy, player);
+        bool autoResult = atk.IsCrit || atk.IsCritFail || paralyzed || immolate;
+        var def = autoResult ? null : resolver.RollDefense(enemy, player);
         var outcome = resolver.ResolveHit(player, enemy, atk, def);
         if (paralyzed) { outcome.Hit = true; outcome.CritFail = false; }
         if (immolate) { outcome.Hit = true; outcome.Crit = true; outcome.CritFail = false; }
 
-        Say(DescribeAttack(atk) + " ATTACK ROLL" + (paralyzed ? " (PARALYZED)" : "") + (immolate ? " (IMMOLATE)" : ""));        yield return new WaitForSeconds(RevealDelay);
+        Say(DescribeAttack(atk) + " ATTACK ROLL" + (paralyzed ? " (PARALYZED)" : "") + (immolate ? " (IMMOLATE)" : ""));
+        yield return new WaitForSeconds(RevealDelay);
 
         if (outcome.Hit)
         {
@@ -303,6 +315,9 @@ public class BattleManager : MonoBehaviour
         player.AbilityDamageBonus = 0;
         ShowDice("DAMAGE", dmg);
 
+        int riseBonus = ability != null ? ability.GetBonusAfterRoll(dmg, player) : 0;
+        if (riseBonus != 0) dmg.FlatAfterMultiplier += riseBonus;
+
         // Natural roll + each bonus (source)
         string rollText = dmg.Natural.ToString();
         int listed = 0;
@@ -324,12 +339,15 @@ public class BattleManager : MonoBehaviour
         int other = dmg.Bonus - listed;                  // bonuses with no named source yet
         if (other != 0) rollText += " " + (other > 0 ? "+" : "") + other;
         if (dmg.Multiplier != 1f) rollText += " x" + dmg.Multiplier;
-        if (dmg.FlatAfterMultiplier != 0)
-            rollText += " " + (dmg.FlatAfterMultiplier > 0 ? "+" : "") + dmg.FlatAfterMultiplier
-                    + " (" + (dmg.FlatAfterLabel ?? "PENALTY") + ")";
+        if (riseBonus != 0) rollText += " +" + riseBonus + " (RISE)";
+        int otherFlat = dmg.FlatAfterMultiplier - riseBonus;
+        if (otherFlat != 0)
+            rollText += " " + (otherFlat > 0 ? "+" : "") + otherFlat + " (" + (dmg.FlatAfterLabel ?? "PENALTY") + ")";
+
         resolver.ApplyOutcome(pendingOutcome);
         string abilityTag = ability != null ? ability.OnHit(pendingOutcome, player, enemy) : null;
         RefreshBars();
+        RefreshRiseLog();   // after OnHit, so a new Rise stack shows immediately
 
         string tag = CombatNotes.FinesseTriggered ? " (FINESSE)" : "";
         CombatNotes.FinesseTriggered = false;
@@ -409,6 +427,8 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator DoPlayerDefense()
     {
+        if (skipCooldown > 0) skipCooldown--;   // each enemy attack counts as one defense turn
+        
         bool braced = player.BraceActive;   // guaranteed block: no defense roll, even against a crit
         player.BraceActive = false;         // used up by this attack
 
@@ -429,7 +449,7 @@ public class BattleManager : MonoBehaviour
             yield return new WaitForSeconds(RevealDelay);
         }
 
-        bool held = false;   // add this just before "if (outcome.Hit)"
+        bool held = false;
 
         if (outcome.Hit)
         {
@@ -468,8 +488,8 @@ public class BattleManager : MonoBehaviour
                 Say("BLEED " + bleedDamage);
             }
         }
-        if (!held) yield return new WaitForSeconds(MessageDelay);   // replaces the old unconditional wait
-        
+        if (!held) yield return new WaitForSeconds(MessageDelay);
+
         if (CheckFightOver()) yield break;
         PlayerTurn();
     }
@@ -502,6 +522,7 @@ public class BattleManager : MonoBehaviour
         RefreshBars();
         yield return SayHold("YOU TAKE " + outcome.DamageDealt + " DAMAGE");
     }
+
     bool PlayerForcesMiss()
     {
         foreach (var a in new System.Collections.Generic.List<Augment>(player.Inventory.All()))
@@ -551,6 +572,7 @@ public class BattleManager : MonoBehaviour
         if (player.IsDead && player.TryRevive()) RefreshBars();
         if (!enemy.IsDead && !player.IsDead) return false;
         state = State.Over;
+        RiseStatus.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
         bool won = enemy.IsDead && !player.IsDead;
@@ -606,6 +628,27 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    void RefreshRiseLog()
+    {
+        if (riseLog == null) return;
+        if (player == null) return;
+
+        // Only show it while the player's weapon uses Rise, or while stacks exist
+        bool usesRise = RiseStatus.Stacks > 0
+            || (player.Weapon != null
+                && ((player.Weapon.primary != null && player.Weapon.primary is Rise)
+                 || (player.Weapon.secondary != null && player.Weapon.secondary is Rise)));
+
+        if (!usesRise)
+        {
+            riseLog.text = "";
+            return;
+        }
+
+        riseLog.text = "RISE: " + RiseStatus.Stacks;
+            
+    }
+
     void RefreshCritLog()
     {
         if (critLog == null || player == null) return;
@@ -638,6 +681,7 @@ public class BattleManager : MonoBehaviour
         if (enemyBar != null) { enemyBar.maxValue = enemy.MaxHP; enemyBar.value = enemy.CurrentHP; }
         if (playerBar != null) { playerBar.maxValue = player.MaxHP; playerBar.value = player.CurrentHP; }
         RefreshCritLog();
+        RefreshRiseLog();
     }
 
     /// <summary>"14 +5 (BLESSED) +2 (FINESSE) +5 (VANISH)": natural roll, then each bonus with its source.</summary>

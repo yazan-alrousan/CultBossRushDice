@@ -1,0 +1,66 @@
+FIGHT LOG  2026-12-13 07:32:10
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +11
+    weapon: Necrotic Skull
+    augments:
+      - Blessed : +5 bonus to offensive rolls.
+      - Cripple: On a succesful hit where the natural attack roll is even, reduce the enemy's next attack by -2. If the natural attack roll is odd, stack the debuff for the next time you roll an even.
+      - Finesse: On a damage roll of 6 or less, reroll and take the higher result.
+      - Indomitable: On death, reserruct with 1 HP and 2 attacks.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 11  => TOTAL 11
+  INITIATIVE  PIG rolled d20 = 20  => TOTAL 20
+  screen: YOU ROLLED 11.  PIG ROLLED 20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 7  => TOTAL 7
+  screen: PIG ATTACKS: 7
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 1  => TOTAL 1
+  screen: 1 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 18  => TOTAL 18
+  HP  YOU -18  ->  82/100
+  RESULT  PIG attack 7 vs defense roll 1  =>  HIT
+  DAMAGE  roll 18, dealt 18 to YOU
+  screen: YOU TAKE 18 DAMAGE
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 82/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 5  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 16
+  screen: 5 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 16  | bonus +6  => TOTAL 22
+  HP  PIG -22  ->  98/120
+  RESULT  YOU attack 16 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 22, dealt 22 to PIG
+  screen: 16 +6 (NECROSIS) = 22 DAMAGE
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 82/100, Pig 98/120
+  augment state (YOU): Cripple=1
+  ATTACK  PIG rolled d20 = 10  => TOTAL 10
+  screen: PIG ATTACKS: 10
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 16  => TOTAL 16
+  screen: 16 DEFENSE ROLL
+  RESULT  PIG attack 10 vs defense roll 16  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 82/100, Pig 98/120
+  augment state (YOU): Cripple=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 5  | bonus +11 (Blessed  +5, Cripple +2, Finesse +2, Indomitable +2)  => TOTAL 16
+  screen: 5 +5 (BLESSED ) +2 (CRIPPLE) +2 (FINESSE) +2 (INDOMITABLE) ATTACK ROLL
+  screen: HIT
