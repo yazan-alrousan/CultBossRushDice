@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8105efa3c46c59340872e5895ec60ce1, type: 3}
   m_Name: KrisDagger
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Fists
-  icon: {fileID: 0}
+  displayName: Kris Dagger
+  icon: {fileID: 6993478192833665397, guid: 712f9a84f39ce2d488e86c1aea57a61a, type: 3}
   damageBonus: 0
   primary: {fileID: 0}
   secondary: {fileID: 0}

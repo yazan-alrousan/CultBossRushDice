@@ -12,6 +12,11 @@ public class RunConfig : ScriptableObject
     public PickPanel pickPanelPrefab;
     public List<WeaponData> weapons = new List<WeaponData>();
     public List<Augment> baseAugments = new List<Augment>();
-    public List<Augment> subAugments = new List<Augment>();
-    public List<Augment> weaponUpgrades = new List<Augment>();
+    public List<Augment> subAugments1st = new List<Augment>();
+
+    public List<Augment> subAugments2nd = new List<Augment>();
+
+    public List<Augment> subAugments3rd = new List<Augment>();
+    [Tooltip("Weapon upgrades (Brace, ...) from Data/Weapons/<weapon>/Upgrades.")]
+    public List<WeaponUpgrade> weaponUpgrades = new List<WeaponUpgrade>();
 }

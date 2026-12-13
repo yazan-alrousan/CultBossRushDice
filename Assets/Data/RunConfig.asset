@@ -14,18 +14,118 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RunConfig
   player: {fileID: 11400000, guid: 586528c84cca14341976e38d64eb99bb, type: 2}
   steps:
-  - title: Pig
-    kind: 1
+  - title: INTRO CUTSCENE
+    kind: 0
     enemy: {fileID: 0}
-    tier: 0
+    tier: 2
     pick: 0
   - title: Weapon pick
     kind: 2
     enemy: {fileID: 0}
     tier: 0
     pick: 0
+  - title: Tutorial (PIG)
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 0
+    pick: 0
+  - title: Base Augment
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 0
+    pick: 1
   - title: Fodder 1
     kind: 1
     enemy: {fileID: 0}
     tier: 0
     pick: 0
+  - title: Sub Aug 1
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 0
+    pick: 2
+  - title: Wench (Miniboss)
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 0
+  - title: 1st Weapon Upgrade
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 3
+  - title: 1st SHOP
+    kind: 3
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 0
+  - title: Fodder 2
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 1
+    pick: 0
+  - title: Sub Aug 2
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 2
+  - title: Fodder 3
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 1
+    pick: 0
+  - title: 2nd Weapon Upgrade
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 3
+  - title: BabaYaga (Miniboss)
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 0
+  - title: Sub Aug 3
+    kind: 2
+    enemy: {fileID: 0}
+    tier: 0
+    pick: 2
+  - title: 2nd Shop
+    kind: 3
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 0
+  - title: WENDIGO BOSS FIGHT
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 3
+    pick: 0
+  - title: ENDING CUTSCENE
+    kind: 1
+    enemy: {fileID: 0}
+    tier: 2
+    pick: 0
+  pickPanelPrefab: {fileID: 765589226607703321, guid: cd5fc294356aaee4ebc0e96b03d4c0bf, type: 3}
+  weapons:
+  - {fileID: 11400000, guid: 40d24763f5b364446a61b0ef24840c4d, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  baseAugments:
+  - {fileID: 11400000, guid: 7b4a86e66a0ac044e8e07fccf93a356b, type: 2}
+  - {fileID: 11400000, guid: a07a291ec3605e6458e78046bca4c393, type: 2}
+  - {fileID: 11400000, guid: 13ba3b6f2d4d08744802651e2aebf2d0, type: 2}
+  subAugments1st:
+  - {fileID: 11400000, guid: 45c6fd80845f44e4bb3d3767ce9c9ca1, type: 2}
+  - {fileID: 11400000, guid: e2cdfb47fb0e90047b35162b07801e31, type: 2}
+  - {fileID: 11400000, guid: 5567b5e8f6d849049b4278a4cf598724, type: 2}
+  subAugments2nd:
+  - {fileID: 11400000, guid: a1d37ad1d90db82428156babf4fbdc4c, type: 2}
+  - {fileID: 11400000, guid: 715f5b4380846934cb013cbef27defb6, type: 2}
+  - {fileID: 11400000, guid: 69fe22365b3277d4f8e15406a258fa10, type: 2}
+  subAugments3rd:
+  - {fileID: 11400000, guid: 207b7edef9da98b44bbb0f76b59520b4, type: 2}
+  - {fileID: 11400000, guid: 8f0e272e435fbb346a6a0a213c48a5f6, type: 2}
+  - {fileID: 11400000, guid: fe8169539b8690e4080b2da0dc4fd060, type: 2}
+  weaponUpgrades:
+  - {fileID: 11400000, guid: 8df4a8974ff72a04eb2b88550323801c, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
