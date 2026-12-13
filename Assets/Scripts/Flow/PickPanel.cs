@@ -15,8 +15,14 @@ public class PickPanel : MonoBehaviour
     public PickCard[] cards;
     public Button continueButton;
 
+    [Tooltip("How see-through the cards you did NOT select are (0 = invisible, 1 = solid).")]
+    [Range(0f, 1f)] public float unselectedAlpha = 0.5f;
+
     PickType type;
     readonly List<System.Action> pickActions = new List<System.Action>();
+    readonly List<string> pickNames = new List<string>();
+    int selected = -1;     // which card is currently selected (-1 = none yet)
+    bool confirmed;
 
     /// <summary>Fill the cards for this pick type. Returns false if there's nothing to offer.</summary>
     public bool Show(PickType pickType, RunConfig config)
@@ -26,8 +32,11 @@ public class PickPanel : MonoBehaviour
         continueButton.onClick.RemoveAllListeners();
         continueButton.onClick.AddListener(OnContinue);
 
-        var names = new List<string>();
+        var names = pickNames;
+        names.Clear();
         pickActions.Clear();
+        selected = -1;
+        confirmed = false;
 
         if (type == PickType.Weapon)
         {
@@ -80,19 +89,22 @@ public class PickPanel : MonoBehaviour
         card.button.onClick.AddListener(() => OnCardClicked(i));
     }
 
+    // Clicking a card only SELECTS it. You can click another card to change your mind.
+    // Nothing is given to the player until Continue is pressed.
     void OnCardClicked(int index)
     {
-        pickActions[index]();                                 // give the player the weapon / augment
+        selected = index;
+        Debug.Log("[Pick] Selected " + pickNames[index] + " (not taken yet, press Continue to confirm)");
         for (int i = 0; i < cards.Length; i++)
-        {
-            cards[i].button.interactable = false;            // only one pick
-            if (i != index && cards[i].canvasGroup != null) cards[i].canvasGroup.alpha = 0.3f;
-        }
+            if (cards[i].canvasGroup != null) cards[i].canvasGroup.alpha = (i == index) ? 1f : unselectedAlpha;
         continueButton.gameObject.SetActive(true);
     }
 
     void OnContinue()
     {
+        if (confirmed || selected < 0) return;               // ignore double clicks
+        confirmed = true;
+        pickActions[selected]();                              // NOW give the player the weapon / augment / upgrade
         Debug.Log("[Pick] Continue clicked");
         Destroy(gameObject);
         GameFlow.NextStep();
@@ -128,7 +140,7 @@ public class PickPanel : MonoBehaviour
         return c.subAugments3rd;
     }
 
-    // 1 for the first Sub Augment step in RunConfig → Steps, 2 for the second, and so on.
+    /// <summary>1 for the first Sub Augment step in RunConfig → Steps, 2 for the second, and so on.</summary>
     static int SubPickNumber(RunConfig c)
     {
         int n = 0;
