@@ -14,9 +14,10 @@ public class Combatant
     public bool IsPlayer { get; private set; }
 
     public int AbilityDamageBonus;   // set by BattleManager only while the player's damage roll is made
-    public int NextDefenseBonus;     // Brace: bonus to the next defense roll, cleared by BattleManager
+    public int NextDefenseBonus;     // Brace: bonus to the next defense roll, cleared by BattleManager/Bulwark Consumable
     public List<WeaponUpgrade> WeaponUpgrades = new List<WeaponUpgrade>();
     public int OfferingAttacks;   // Offering: extra attacks owed on the next player turn
+    public int SpeedAttacks;       // Speed Potion: extra attacks owed on the next attack turn
     public bool BraceActive;   // Brace: the next enemy attack is automatically blocked
     public bool ImmolateActive;   // Immolate: the next attack is a guaranteed critical hit
     public WeaponData Weapon;
@@ -53,9 +54,9 @@ public class Combatant
     public int GetBonus(BonusType type)
     {
         int total = Data != null ? Data.GetBaseBonus(type) : 0;
+        if (type == BonusType.Defense) total += NextDefenseBonus;
         if (type == BonusType.Damage && Weapon != null) total += Weapon.damageBonus;
         if (type == BonusType.Damage) total += AbilityDamageBonus;
-        if (type == BonusType.Defense) total += NextDefenseBonus;
         total += GetAugmentBonus(type);
         return total;
     }

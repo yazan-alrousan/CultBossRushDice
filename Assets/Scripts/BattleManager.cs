@@ -50,6 +50,7 @@ public class BattleManager : MonoBehaviour
     int lockedAbility;                                       // the ability chosen when Roll Attack was pressed
     public int skipCooldownTurns = 3;                        // you can skip once every 3 attack turns
     int skipCooldown;                                        // attack turns left before Skip is available again
+    bool loopEndPending;   // the enemy attacked, so the turn loop ends when the player's turn starts
     bool rollBlocked;                                        // true while the Risktaker prompt is waiting for a choice
 
     public void SetRollBlocked(bool blocked)
@@ -58,6 +59,24 @@ public class BattleManager : MonoBehaviour
         if (rollButton != null) rollButton.interactable = !blocked;
     }
 
+    public void UseConsumable(int index)
+    {
+        if (state == State.Busy || state == State.Over) return;   // only while a roll is being asked for
+
+        string msg = ConsumableInventory.Use(index, player);
+        if (msg == null) return;
+
+        RefreshBars();
+        StartCoroutine(ConsumableMessage(msg));
+    }
+
+    IEnumerator ConsumableMessage(string msg)
+    {
+        string previous = message != null ? message.text : "";
+        Say(msg);
+        yield return new WaitForSeconds(MessageDelay);
+        if (message != null && message.text == msg) Say(previous);   // restore the prompt unless something else was said
+    }
     public void SelectAbility(int index)
     {
         SelectedAbility = Mathf.Clamp(index, 0, 1);
@@ -134,6 +153,7 @@ public class BattleManager : MonoBehaviour
         player.BeginFight();
         enemy.BeginFight();
         skipCooldown = 0;
+        ConsumableInventory.ResetFight(player);
         RiseStatus.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
@@ -240,6 +260,7 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     void PlayerTurn()
     {
+        if (loopEndPending) { loopEndPending = false; ConsumableInventory.EndLoop(); }
         if (CheckFightOver()) return;     // death at the start of our turn (revive happens inside)
         if (PlayerSkipsTurn()) { StartCoroutine(SkipPlayerTurn()); return; }
         FightLog.Turn(true);
@@ -247,6 +268,11 @@ public class BattleManager : MonoBehaviour
         {
             ExtraTurns.Player += player.OfferingAttacks;   // the extra attack(s) after this one
             player.OfferingAttacks = 0;
+        }
+        if (player.SpeedAttacks > 0)
+        {
+            ExtraTurns.Player += player.SpeedAttacks;   // stacks with Indomitable and Offering
+            player.SpeedAttacks = 0;
         }
         
 
@@ -373,6 +399,7 @@ public class BattleManager : MonoBehaviour
 
     IEnumerator EnemyTurnRoutine()
     {
+        loopEndPending = true;
         // Bleed tick: start of the enemy's turn, before it does anything
         int tick = BleedStatus.StartOfTurn();
         if (tick > 0)
@@ -434,7 +461,7 @@ public class BattleManager : MonoBehaviour
 
         bool autoResult = pendingEnemyAttack.IsCrit || pendingEnemyAttack.IsCritFail;
         var def = (autoResult || braced) ? null : resolver.RollDefense(player, enemy);
-        if (def != null) ShowDice("DEFENSE", def);
+        if (def != null) { ShowDice("DEFENSE", def); player.NextDefenseBonus = 0; }   // Bulwark is used by the defense roll
         var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
         if (braced) { outcome.Hit = false; outcome.Crit = false; }
 
@@ -572,6 +599,7 @@ public class BattleManager : MonoBehaviour
         if (player.IsDead && player.TryRevive()) RefreshBars();
         if (!enemy.IsDead && !player.IsDead) return false;
         state = State.Over;
+        ConsumableInventory.ResetFight(player);
         RiseStatus.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
@@ -661,6 +689,7 @@ public class BattleManager : MonoBehaviour
             string n = a.GetCritNote(player);
             if (n != null) notes += "\n" + n;
         }
+        threshold += ConsumableInventory.CritShift;
         threshold = Mathf.Max(2, threshold);
 
         critLog.text = "CRIT: " + threshold + (threshold < 20 ? "+" : "") + notes;

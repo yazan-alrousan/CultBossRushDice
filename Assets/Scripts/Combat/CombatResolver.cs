@@ -52,6 +52,8 @@ public class CombatResolver
             FightLog.NoteEffect(pair.Key, ctx.Bonus - bonusBefore, ctx.Advantage - advBefore, 0);
         }
 
+        ConsumableInventory.BeforeRoll(ctx);
+
         // 2. roll the d20
         if (ctx.Advantage != 0)
         {
@@ -64,6 +66,8 @@ public class CombatResolver
             ctx.Natural = DiceRoller.Roll(DiceRoller.D20, 0);
         }
 
+        ConsumableInventory.AfterDie(ctx);
+        
         // 3. augments act after the roll (rerolls, reacting to the number)
         foreach (var pair in augments)
         {
