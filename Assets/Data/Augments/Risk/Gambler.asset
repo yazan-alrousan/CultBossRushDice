@@ -16,7 +16,7 @@ MonoBehaviour:
   description: Every even attack roll reduces crit threshold of the next critical
     hit by 1. Every odd attack roll reduces the damage of the next crit critical
     hit by 5. Stacks reset on crit.
-  icon: {fileID: 0}
+  icon: {fileID: 5284239842941801892, guid: 808d8ddb13c93104bb6d7082fa71f422, type: 3}
   treeBonus: 1
   critReductionPerEven: 1
   damagePenaltyPerOdd: 5

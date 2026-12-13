@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Evasive
   displayName: Evasive
   description: +5 to defense rolls
-  icon: {fileID: 0}
+  icon: {fileID: -2821660329450497525, guid: 1cd6f82b3904c2e45a609d4acbfded19, type: 3}
   defenseBonus: 5

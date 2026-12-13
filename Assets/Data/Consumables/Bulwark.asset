@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bulwark
   displayName: Potion of Bulwark
   description: Gain a +10 bonus to your next defense roll.
-  icon: {fileID: -7243906165378231766, guid: 296c60fb45e2e3f4d83be6e7e22afdb2, type: 3}
+  icon: {fileID: 2051653326483071087, guid: 6816d32956432414699d06cd5013fed3, type: 3}
   goldCost: 10
   bonus: 10

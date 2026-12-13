@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ElixirOfViciousness
   displayName: Elixir of Viciousness
   description: Reduce number required to crit by 3. Lasts for 3 turns.
-  icon: {fileID: 4642290575063923352, guid: 2bf03136bc93b454589f2a8bca474488, type: 3}
+  icon: {fileID: -460487549584081679, guid: 99cf6fccd7e87614b8962a58ff60bccc, type: 3}
   goldCost: 10
   loops: 3
   critReduction: 3

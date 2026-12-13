@@ -17,5 +17,5 @@ MonoBehaviour:
     or defend for their next turn. On a critical fail on a dodge, you become paralyzed
     instead and wont be able to attack and will have disadvantage on the next defense
     roll.
-  icon: {fileID: 0}
+  icon: {fileID: 5291280735696172449, guid: fa9dd592427a16447a6fa1302213d94a, type: 3}
   treeBonus: 1

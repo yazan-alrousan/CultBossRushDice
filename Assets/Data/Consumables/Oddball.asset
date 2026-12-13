@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Oddball
   displayName: Oddball
   description: Guaranteed odd rolls (rounded up). Lasts for 5 turns.
-  icon: {fileID: -389823272201655372, guid: 4045ddf626fdb124cb634774cf5aeacb, type: 3}
+  icon: {fileID: 4187866874728276896, guid: 977e95566d292d342b04738997891d2a, type: 3}
   goldCost: 10
   loops: 5
   maxRoll: 21

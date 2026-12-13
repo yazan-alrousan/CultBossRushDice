@@ -3002,7 +3002,6 @@ GameObject:
   - component: {fileID: 1197324212}
   - component: {fileID: 1197324211}
   - component: {fileID: 1197324216}
-  - component: {fileID: 1197324215}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3107,28 +3106,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!95 &1197324215
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1197324210}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 17f7477c33e79c94692d8e7485a5cd52, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &1197324216
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -3714,6 +3691,7 @@ GameObject:
   - component: {fileID: 1629405667}
   - component: {fileID: 1629405668}
   - component: {fileID: 1629405669}
+  - component: {fileID: 1629405670}
   m_Layer: 0
   m_Name: BattleSim
   m_TagString: Untagged
@@ -3807,6 +3785,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2bb88d9f401618146a63190caa7400f8, type: 2}
   - {fileID: 11400000, guid: e6472518443f25f4bb7fb201a416c21f, type: 2}
   - {fileID: 11400000, guid: ddc12d1d2046d4045aaa5fe03e5f5a73, type: 2}
+--- !u!114 &1629405670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1629405664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3c14b1b643e094c852137341df47c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandAnimations
+  battle: {fileID: 1629405667}
+  handAnimator: {fileID: 1733180123}
 --- !u!1 &1695414312
 GameObject:
   m_ObjectHideFlags: 0
@@ -3897,6 +3889,7 @@ GameObject:
   - component: {fileID: 1733180120}
   - component: {fileID: 1733180122}
   - component: {fileID: 1733180121}
+  - component: {fileID: 1733180123}
   m_Layer: 5
   m_Name: Hand
   m_TagString: Untagged
@@ -3961,6 +3954,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1733180119}
   m_CullTransparentMesh: 1
+--- !u!95 &1733180123
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733180119}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 952ac5382bfdf954f99c2ab2881a97c5, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1785865660
 GameObject:
   m_ObjectHideFlags: 0

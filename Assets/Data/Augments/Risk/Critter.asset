@@ -17,7 +17,7 @@ MonoBehaviour:
 
     On any roll that
     results in a 1, natural or not, reduces your next roll by -2.'
-  icon: {fileID: 0}
+  icon: {fileID: 31301403672125073, guid: 0514e6908dd52fd48be3a077170f809c, type: 3}
   treeBonus: 1
   critReduction: 2
   penalty: 2

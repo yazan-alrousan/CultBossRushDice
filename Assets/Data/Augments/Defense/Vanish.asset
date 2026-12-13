@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Vanish
   description: On dodge, blink from existence and guarantee a dodge on the next turn
     and a +5 bonus to damage.
-  icon: {fileID: 0}
+  icon: {fileID: -6933376847463828097, guid: a17249a5891542f4fad6584db7607b90, type: 3}
   treeDefenseBonus: 2
   minDifference: 10
   attackBonus: 5

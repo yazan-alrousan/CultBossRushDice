@@ -16,6 +16,6 @@ MonoBehaviour:
   description: On a succesful hit where the natural attack roll is even, reduce the
     enemy's next attack by -2. If the natural attack roll is odd, stack the debuff
     for the next time you roll an even.
-  icon: {fileID: 0}
+  icon: {fileID: -4761736354458969495, guid: 894ea4b6dcb7853438d0a4e6fa1c59f7, type: 3}
   treeAttackBonus: 2
   debuffPerStack: 2

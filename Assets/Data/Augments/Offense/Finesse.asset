@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Finesse
   displayName: Finesse
   description: On a damage roll of 6 or less, reroll and take the higher result.
-  icon: {fileID: 0}
+  icon: {fileID: 7162375874779521895, guid: 33bd49032e0c4764ea56205cce9164b9, type: 3}
   treeAttackBonus: 2
   rerollThreshold: 6

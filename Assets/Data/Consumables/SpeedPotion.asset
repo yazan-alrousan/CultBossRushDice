@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpeedPotion
   displayName: Potion of Speed
   description: Gain an extra attack for 1 turn.
-  icon: {fileID: -9083362998159298969, guid: 60b00675419150a43a099997b1f1efad, type: 3}
+  icon: {fileID: -2678394577819576460, guid: c35aba83b3bdc464c80d0913a9e4bffe, type: 3}
   goldCost: 10
   extraAttacks: 1

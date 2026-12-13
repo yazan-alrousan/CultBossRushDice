@@ -16,7 +16,7 @@ MonoBehaviour:
   description: Only when at half HP. When hit, roll to mitigate damage and reduce
     the damage taken by half of your mitigation roll. On an even roll, gain a +5
     to your next attack and damage roll. On an odd roll, gain 10 HP.
-  icon: {fileID: 0}
+  icon: {fileID: 473529077369805386, guid: 9a911476e0d14024a8782e2b476aa6df, type: 3}
   treeDefenseBonus: 2
   evenBonus: 5
   oddHeal: 10

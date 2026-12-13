@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Indomitable
   displayName: Indomitable
   description: On death, reserruct with 1 HP and 2 attacks.
-  icon: {fileID: 0}
+  icon: {fileID: 2557485866003810955, guid: 8bc9ee2520f330a49bcd821c194ada8a, type: 3}
   treeAttackBonus: 2
   reviveHP: 1
   attackTurns: 2
