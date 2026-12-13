@@ -1,0 +1,22 @@
+FIGHT LOG  2026-12-13 19:50:40
+Zan vs Baba Yaga
+
+STARTING SETUP
+  Player: Zan  HP 65/65  rolls defense
+    bonuses: attack +3, defense +3
+    weapon: FireWand
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+      - Gambler: Every even attack roll reduces crit threshold of the next critical hit by 1. Every odd attack roll reduces the damage of the next crit critical hit by 5. Stacks reset on crit.
+      - Paralyze: On a critical hit, paralyze the enemy, rendering them unable to attack or defend for their next turn. On a critical fail on a dodge, you become paralyzed instead and wont be able to attack and will have disadvantage on the next defense roll.
+  Enemy : Baba Yaga  HP 80/80  fixed defense 16
+    bonuses: attack +4
+    augments:
+      - Lifesteal: After 3 attacks, the Baba Yaga heals on attack.
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 4  => TOTAL 4
+  INITIATIVE  BABA YAGA rolled d20 = 8  => TOTAL 8
+  screen: YOU ROLLED 4.  BABA YAGA ROLLED 8.

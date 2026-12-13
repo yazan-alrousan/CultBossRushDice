@@ -44,6 +44,7 @@ public class BattleManager : MonoBehaviour
     public event System.Action RollStarted;                  // player pressed the roll button
     public event System.Action<bool, bool> PromptChanged;    // (show ability switch, show skip button)
     public event System.Action<int> AbilityChanged;          // 0 = primary, 1 = secondary
+    public event System.Action<int> DiceRolled;              // the natural die of a player roll
 
     // ---- weapon abilities ----
     public int SelectedAbility { get; private set; }         // 0 = primary, 1 = secondary
@@ -240,7 +241,7 @@ public class BattleManager : MonoBehaviour
     IEnumerator DoInitiative()
     {
         var p = resolver.RollInitiative(player, enemy);
-        ShowDice("INITIATIVE", p);
+        RaiseDice(p); yield return DiceWait(); ShowDice("INITIATIVE", p);
         var e = resolver.RollInitiative(enemy, player);
         Say("YOU ROLLED " + Describe(p) + ".  " + EnemyName + " ROLLED " + Describe(e) + ".");
         yield return new WaitForSeconds(RevealDelay + MessageDelay);
@@ -291,7 +292,7 @@ public class BattleManager : MonoBehaviour
 
         CombatNotes.AttackSources.Clear();
         var atk = resolver.RollAttack(player, enemy);
-        ShowDice("ATTACK", atk);
+        RaiseDice(atk); yield return DiceWait(); ShowDice("ATTACK", atk);
         bool immolate = player.ImmolateActive;   // guaranteed crit
         player.ImmolateActive = false;           // used up by this attack
         bool paralyzed = PlayerGuaranteedHit();
@@ -341,7 +342,7 @@ public class BattleManager : MonoBehaviour
         player.AbilityDamageBonus = abilityBonus + upgradeBonus;
         var dmg = resolver.RollDamage(pendingOutcome);
         player.AbilityDamageBonus = 0;
-        ShowDice("DAMAGE", dmg);
+        RaiseDice(dmg); yield return DiceWait(); ShowDice("DAMAGE", dmg);
 
         int riseBonus = ability != null ? ability.GetBonusAfterRoll(dmg, player) : 0;
         if (riseBonus != 0) dmg.FlatAfterMultiplier += riseBonus;
@@ -463,7 +464,12 @@ public class BattleManager : MonoBehaviour
 
         bool autoResult = pendingEnemyAttack.IsCrit || pendingEnemyAttack.IsCritFail;
         var def = (autoResult || braced) ? null : resolver.RollDefense(player, enemy);
-        if (def != null) { ShowDice("DEFENSE", def); player.NextDefenseBonus = 0; }   // Bulwark is used by the defense roll
+        if (def != null)
+        {
+            RaiseDice(def); yield return DiceWait();
+            ShowDice("DEFENSE", def);
+            player.NextDefenseBonus = 0;   // Bulwark is used by the defense roll
+        }
         var outcome = resolver.ResolveHit(enemy, player, pendingEnemyAttack, def);
         if (braced) { outcome.Hit = false; outcome.Crit = false; }
 
@@ -527,6 +533,8 @@ public class BattleManager : MonoBehaviour
     {
         var outcome = incomingOutcome;
         var roll = resolver.RollMitigation(outcome);   // heals happen here, before damage lands
+        RaiseDice(roll);
+        yield return DiceWait();
         RefreshBars();
 
         string note = "";
@@ -678,6 +686,11 @@ public class BattleManager : MonoBehaviour
             yield return null;
         }
     }
+
+    // Dice animation: tell the dice which number was rolled, then wait for it to finish
+    void RaiseDice(RollContext r) { if (r != null && DiceRolled != null) DiceRolled(r.Natural); }
+
+    IEnumerator DiceWait() { while (DiceAnimation.Playing) yield return null; }
 
     void RefreshRiseLog()
     {
