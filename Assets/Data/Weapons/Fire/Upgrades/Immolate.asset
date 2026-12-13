@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92f8234f5d2074f419f897675651a8d2, type: 3}
   m_Name: Immolate
   m_EditorClassIdentifier: Assembly-CSharp::Immolate
-  displayName: 
-  description: 
+  displayName: Immolate
+  description: Skip turn, guarantee a critical hit on next turn.
   icon: {fileID: 0}

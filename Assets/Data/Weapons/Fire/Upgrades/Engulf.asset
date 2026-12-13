@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f60b85cb97fb5142956bb11a4b59d97, type: 3}
   m_Name: Engulf
   m_EditorClassIdentifier: Assembly-CSharp::Engulf
-  displayName: 
-  description: 
+  displayName: Engulf
+  description: +3 damage bonus to firebolt. Burn stays for 5 turns instead of instead
+    of 3.
   icon: {fileID: 0}
   fireboltBonus: 3
   extraBurnTurns: 2

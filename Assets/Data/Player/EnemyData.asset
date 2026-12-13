@@ -17,10 +17,10 @@ MonoBehaviour:
   maxHP: 120
   usesFixedDefense: 1
   fixedDefense: 12
-  initiativeBonus: 0
+  initiativeBonus: 20
   attackBonus: 20
   defenseBonus: 0
-  damageBonus: 10
+  damageBonus: 20
   weapon: {fileID: 0}
   goldReward: 10
   startingAugments: []

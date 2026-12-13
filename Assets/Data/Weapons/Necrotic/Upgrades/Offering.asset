@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cdf94a7f6e8d164f90e2811b9ddf3b3, type: 3}
   m_Name: Offering
   m_EditorClassIdentifier: Assembly-CSharp::Offering
-  displayName: 
-  description: 
+  displayName: Offering
+  description: Skip your turn, take 10 damage, gain 3 attacks.
   icon: {fileID: 0}
   selfDamage: 10
-  attacksNextTurn: 2
+  attacksNextTurn: 3

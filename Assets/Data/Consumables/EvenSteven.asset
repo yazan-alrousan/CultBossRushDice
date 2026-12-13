@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02f151270dde7d943bc200614bd4cfd0, type: 3}
   m_Name: EvenSteven
   m_EditorClassIdentifier: Assembly-CSharp::EvenSteven
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  displayName: Even Steven
+  description: Guaranteed even rolls (rounded up). Lasts for 5 turns.
+  icon: {fileID: 8923359124417257013, guid: 6caaac54fa747874e853b2d4fd92b2b3, type: 3}
   goldCost: 10
   loops: 5

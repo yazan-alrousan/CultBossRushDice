@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2906c8687ae7b95419762c3ac2113eb7, type: 3}
   m_Name: Burn
   m_EditorClassIdentifier: Assembly-CSharp::Burn
-  displayName: 
-  description: 
+  displayName: Burn
+  description: +2 to damage. Enemy takes 2 damage every turn for 3 turns for a total
+    of 6. A critical hit from Firebolt will combust the enemy, dealing all remaining
+    damage at once doubled.
   icon: {fileID: 0}
-  bonus: 2
+  bonus: 0

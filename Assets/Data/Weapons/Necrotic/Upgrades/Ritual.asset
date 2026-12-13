@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3143dec7c2dcb3948ae8b4267ccb653e, type: 3}
   m_Name: Ritual
   m_EditorClassIdentifier: Assembly-CSharp::Ritual
-  displayName: 
-  description: 
+  displayName: Ritual
+  description: Necrosis gains +3 bonus to damage. Get 2 stacks of Rise per cast.
   icon: {fileID: 0}
   necrosisBonus: 3
   extraRiseStacks: 1

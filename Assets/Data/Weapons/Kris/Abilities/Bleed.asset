@@ -17,4 +17,4 @@ MonoBehaviour:
     to take 5 damage on a miss and 3 damage at the start of their next turn. The
     effect refreshes if they miss again.
   icon: {fileID: 0}
-  bonus: 2
+  bonus: 0

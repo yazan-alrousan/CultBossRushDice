@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 557999888fbcdbc49849455fa5a3c298, type: 3}
   m_Name: Firebolt
   m_EditorClassIdentifier: Assembly-CSharp::Firebolt
-  displayName: 
-  description: 
+  displayName: Firebolt
+  description: +6 to damage.
   icon: {fileID: 0}
   bonus: 6

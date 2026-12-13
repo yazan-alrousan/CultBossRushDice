@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4732dfd5689e6154bb8ee74f6f1497ca, type: 3}
   m_Name: Rise
   m_EditorClassIdentifier: Assembly-CSharp::Rise
-  displayName: 
-  description: 
+  displayName: Rise
+  description: +2 damage bonus. Give yourself a stack of Rise. When Rise is active,
+    your next Necrosis damage roll will add half it's damage per stack of Rise.
   icon: {fileID: 0}
-  bonus: 2
+  bonus: 0

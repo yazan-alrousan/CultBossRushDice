@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Gambler
   m_EditorClassIdentifier: Assembly-CSharp::Gambler
   displayName: Gambler
-  description: Every even attack roll reduces crit threshold by 1. Every odd attack
-    roll increases crit threshold by 1 to a maximum of 3.
+  description: Every even attack roll reduces crit threshold of the next critical
+    hit by 1. Every odd attack roll reduces the damage of the next crit critical
+    hit by 5. Stacks reset on crit.
   icon: {fileID: 0}
   treeBonus: 1
-  maxOddStacks: 3
+  critReductionPerEven: 1
+  damagePenaltyPerOdd: 5
+  minCritDamage: 10
