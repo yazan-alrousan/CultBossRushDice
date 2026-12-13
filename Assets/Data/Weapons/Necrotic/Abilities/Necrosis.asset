@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 186051a508ae3754881a9a36947b9224, type: 3}
   m_Name: Necrosis
   m_EditorClassIdentifier: Assembly-CSharp::Necrosis
-  displayName: 
-  description: 
+  displayName: Necrosis
+  description: +6 damage bonus
   icon: {fileID: 0}
   bonus: 6
-  riseFraction: 0.5
+  riseFraction: 0.2

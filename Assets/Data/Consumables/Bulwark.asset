@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d32d001d38cc5d47bca514cf9b8a4bf, type: 3}
   m_Name: Bulwark
   m_EditorClassIdentifier: Assembly-CSharp::Bulwark
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  displayName: Potion of Bulwark
+  description: Gain a +10 bonus to your next defense roll.
+  icon: {fileID: -7243906165378231766, guid: 296c60fb45e2e3f4d83be6e7e22afdb2, type: 3}
   goldCost: 10
   bonus: 10

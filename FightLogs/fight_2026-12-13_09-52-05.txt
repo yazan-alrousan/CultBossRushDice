@@ -1,0 +1,80 @@
+FIGHT LOG  2026-12-13 09:52:05
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: none
+    augments: none
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: initiative +20, attack +20, damage +20
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 9  => TOTAL 9
+  INITIATIVE  PIG rolled d20 = 13  | bonus +20 (base +20)  => TOTAL 33
+  screen: YOU ROLLED 9.  PIG ROLLED 13 +20.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 16  | bonus +20 (base +20)  => TOTAL 36
+  screen: PIG ATTACKS: 16 +20
+  screen: ROLL DEFENSE
+  screen: SPEED POTION +1 ATTACK
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 7  => TOTAL 7
+  screen: 7 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 13  | bonus +20 (base +20)  => TOTAL 33
+  HP  YOU -33  ->  67/100
+  RESULT  PIG attack 36 vs defense roll 7  =>  HIT
+  DAMAGE  roll 33, dealt 33 to YOU
+  screen: YOU TAKE 33 DAMAGE
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 67/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 6  => TOTAL 6
+  screen: 6 ATTACK ROLL
+  RESULT  YOU attack 6 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 67/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 17  => TOTAL 17
+  screen: 17 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 13  => TOTAL 13
+  HP  PIG -13  ->  107/120
+  RESULT  YOU attack 17 vs fixed defense 12  =>  HIT
+  DAMAGE  roll 13, dealt 13 to PIG
+  screen: 13 = 13 DAMAGE
+
+==== TURN 4: PIG ATTACKS ====
+  HP: Zan 67/100, Pig 107/120
+  ATTACK  PIG rolled d20 = 18  | bonus +20 (base +20)  => TOTAL 38
+  screen: PIG ATTACKS: 18 +20
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 9  => TOTAL 9
+  screen: 9 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 14  | bonus +20 (base +20)  => TOTAL 34
+  HP  YOU -34  ->  33/100
+  RESULT  PIG attack 38 vs defense roll 9  =>  HIT
+  DAMAGE  roll 34, dealt 34 to YOU
+  screen: YOU TAKE 34 DAMAGE
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 33/100, Pig 107/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 ATTACK ROLL
+  RESULT  YOU attack 8 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 6: PIG ATTACKS ====
+  HP: Zan 33/100, Pig 107/120
+  ATTACK  PIG rolled d20 = 7  | bonus +20 (base +20)  => TOTAL 27
+  screen: PIG ATTACKS: 7 +20
+  screen: ROLL DEFENSE

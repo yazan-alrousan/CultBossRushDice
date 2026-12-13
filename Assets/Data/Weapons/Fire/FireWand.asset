@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8105efa3c46c59340872e5895ec60ce1, type: 3}
   m_Name: FireWand
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Fists
+  displayName: FireWand
   icon: {fileID: 0}
   damageBonus: 0
-  primary: {fileID: 0}
-  secondary: {fileID: 0}
+  primary: {fileID: 11400000, guid: 074cd020c6922ed4dbd419eff1cb0001, type: 2}
+  secondary: {fileID: 11400000, guid: 6160b972fb7a6514dadde901875518aa, type: 2}
   startingUpgrades: []

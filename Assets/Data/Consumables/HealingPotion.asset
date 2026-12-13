@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3163635016ca7d640be04a280d922ff2, type: 3}
   m_Name: HealingPotion
   m_EditorClassIdentifier: Assembly-CSharp::HealingPotion
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  displayName: Healing Potion
+  description: Heal 20 HP
+  icon: {fileID: -5185649437945853404, guid: 952722fd0fcbaa844a52b475c20bb4e0, type: 3}
   goldCost: 10
   amount: 20

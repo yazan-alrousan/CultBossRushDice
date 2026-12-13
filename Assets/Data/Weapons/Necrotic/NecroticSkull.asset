@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8105efa3c46c59340872e5895ec60ce1, type: 3}
   m_Name: NecroticSkull
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Fists
+  displayName: Necrotic Skull
   icon: {fileID: 0}
   damageBonus: 0
-  primary: {fileID: 0}
-  secondary: {fileID: 0}
+  primary: {fileID: 11400000, guid: 8ce50e6abbf77dd4988fe4e0d72739c8, type: 2}
+  secondary: {fileID: 11400000, guid: e22aa82964da6614a93bd4c28c9b77b6, type: 2}
   startingUpgrades: []
