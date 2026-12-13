@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// STEP 4: plays RunConfig → Steps top to bottom.
+/// STEP 5: plays RunConfig → Steps top to bottom.
 /// Fight steps load the fight scene with that step's enemy.
 /// Pick steps pop up the choose-3 panel on top of the current scene.
 /// Cutscene / Shop steps aren't built yet, so for now they're logged and skipped.
@@ -60,6 +60,10 @@ public static class GameFlow
                 ShowPick(step);
                 break;
 
+            case StepKind.Shop:
+                ShowShop(step);
+                break;
+
             default:
                 Debug.Log("[Flow] (" + step.kind + " screens come in a later step, skipping)");
                 NextStep();
@@ -81,6 +85,24 @@ public static class GameFlow
         {
             Debug.LogWarning("[Flow] Nothing to offer for " + step.pick + " (its list on RunConfig is empty). Skipping.");
             Object.Destroy(panel.gameObject);
+            NextStep();
+        }
+    }
+
+    /// <summary>Spawn the shop on top of whatever scene is showing.</summary>
+    static void ShowShop(RunStep step)
+    {
+        if (config.shopPanelPrefab == null)
+        {
+            Debug.LogError("[Flow] RunConfig → Shop Panel Prefab is empty. Skipping the shop.");
+            NextStep();
+            return;
+        }
+        var shop = Object.Instantiate(config.shopPanelPrefab);
+        if (!shop.Show(string.IsNullOrEmpty(step.title) ? "SHOP" : step.title, config.shopItems))
+        {
+            Debug.LogWarning("[Flow] Shop has nothing to sell (RunConfig → Shop Items is empty). Skipping.");
+            Object.Destroy(shop.gameObject);
             NextStep();
         }
     }

@@ -104,6 +104,7 @@ MonoBehaviour:
     enemy: {fileID: 0}
     tier: 2
     pick: 0
+  deathScreenPrefab: {fileID: 8473366738888460406, guid: cdf857fbb5590624490dd403143de911, type: 3}
   pickPanelPrefab: {fileID: 765589226607703321, guid: cd5fc294356aaee4ebc0e96b03d4c0bf, type: 3}
   weapons:
   - {fileID: 11400000, guid: 40d24763f5b364446a61b0ef24840c4d, type: 2}
@@ -129,3 +130,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8df4a8974ff72a04eb2b88550323801c, type: 2}
   - {fileID: 0}
   - {fileID: 0}
+  shopPanelPrefab: {fileID: 0}
+  shopItems: []

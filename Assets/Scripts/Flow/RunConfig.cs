@@ -29,4 +29,10 @@ public class RunConfig : ScriptableObject
     public List<Augment> subAugments3rd = new List<Augment>();
     [Tooltip("Weapon upgrades (Brace, ...) from Data/Weapons/<weapon>/Upgrades.")]
     public List<WeaponUpgrade> weaponUpgrades = new List<WeaponUpgrade>();
+
+    [Header("Shop")]
+    [Tooltip("Your ShopPanel prefab.")]
+    public ShopPanel shopPanelPrefab;
+    [Tooltip("Everything the shop can sell. Each shop shows random items from here, one per slot.")]
+    public List<ShopItem> shopItems = new List<ShopItem>();
 }
