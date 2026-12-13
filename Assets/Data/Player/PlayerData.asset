@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombatantData
   displayName: Zan
   sprite: {fileID: 0}
-  maxHP: 100
+  maxHP: 65
   usesFixedDefense: 0
   fixedDefense: 12
   initiativeBonus: 0
   attackBonus: 0
   defenseBonus: 0
   damageBonus: 0
-  weapon: {fileID: 0}
+  weapon: {fileID: 11400000, guid: 42a79314541f6424e9baa2094369f12b, type: 2}
   goldReward: 10
-  startingAugments: []
+  startingAugments:
+  - {fileID: 11400000, guid: 13ba3b6f2d4d08744802651e2aebf2d0, type: 2}
+  - {fileID: 11400000, guid: 5567b5e8f6d849049b4278a4cf598724, type: 2}
+  - {fileID: 11400000, guid: 69fe22365b3277d4f8e15406a258fa10, type: 2}
+  - {fileID: 11400000, guid: fe8169539b8690e4080b2da0dc4fd060, type: 2}

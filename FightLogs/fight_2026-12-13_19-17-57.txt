@@ -1,0 +1,107 @@
+FIGHT LOG  2026-12-13 19:17:57
+Zan vs Baba Yaga
+
+STARTING SETUP
+  Player: Zan  HP 65/65  rolls defense
+    bonuses: attack +3, defense +3
+    weapon: FireWand
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+      - Gambler: Every even attack roll reduces crit threshold of the next critical hit by 1. Every odd attack roll reduces the damage of the next crit critical hit by 5. Stacks reset on crit.
+      - Paralyze: On a critical hit, paralyze the enemy, rendering them unable to attack or defend for their next turn. On a critical fail on a dodge, you become paralyzed instead and wont be able to attack and will have disadvantage on the next defense roll.
+  Enemy : Baba Yaga  HP 80/80  fixed defense 16
+    bonuses: attack +4
+    augments:
+      - Lifesteal: After 3 attacks, the Baba Yaga heals on attack.
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 6  => TOTAL 6
+  INITIATIVE  BABA YAGA rolled d20 = 1  => TOTAL 1
+  screen: YOU ROLLED 6.  BABA YAGA ROLLED 1.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 65/65, Baba Yaga 80/80
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus +3 (Critter +1, Gambler +1, Paralyze +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 22  (NATURAL 20)
+  screen: 19 +1 (CRITTER) +1 (GAMBLER) +1 (PARALYZE) ADV ATTACK ROLL
+  screen: CRITICAL HIT (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 8  | bonus +9  | multiplier x2  => TOTAL 34
+  HP  BABA YAGA -34  ->  46/80
+  RESULT  YOU attack 22 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 34, dealt 34 to BABA YAGA
+  screen: 8 +6 (FIREBOLT) +3 (ENGULF) x2 = 34 DAMAGE
+  screen: PARALYZE
+  screen: BABA YAGA PARALYZED
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 65/65, Baba Yaga 46/80
+  augment state (YOU): Risktaker=3, Paralyze=2
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 13  => TOTAL 13
+  screen: 13 +1 (CRITTER) +1 (GAMBLER) +1 (PARALYZE) -3 (RISKTAKER) ATTACK ROLL (PARALYZED)
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 20  | bonus +9  => TOTAL 29
+  HP  BABA YAGA -29  ->  17/80
+  RESULT  YOU attack 13 vs fixed defense 16  =>  HIT
+  DAMAGE  roll 29, dealt 29 to BABA YAGA
+  screen: 20 +6 (FIREBOLT) +3 (ENGULF) = 29 DAMAGE
+
+==== TURN 3: BABA YAGA ATTACKS ====
+  HP: Zan 65/65, Baba Yaga 17/80
+  augment state (YOU): Gambler=10
+  ATTACK  BABA YAGA rolled d20 = 1  | bonus +4 (base +4)  => TOTAL 5  (NATURAL 1)
+  screen: BABA YAGA ATTACKS: 1 +4
+  RESULT  BABA YAGA attack 5 vs defense roll skipped  =>  CRITICAL FAIL (auto-miss)
+  screen: MISS
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 65/65, Baba Yaga 17/80
+  augment state (YOU): Gambler=10
+  augment state (BABA YAGA): Lifesteal=1
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 +1 (CRITTER) +1 (GAMBLER) +1 (PARALYZE) -3 (RISKTAKER) ATTACK ROLL
+  RESULT  YOU attack 8 vs fixed defense 16  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 5: BABA YAGA ATTACKS ====
+  HP: Zan 65/65, Baba Yaga 17/80
+  augment state (YOU): Risktaker=4, Gambler=10010
+  augment state (BABA YAGA): Lifesteal=1
+  ATTACK  BABA YAGA rolled d20 = 15  | bonus +4 (base +4)  => TOTAL 19
+  screen: BABA YAGA ATTACKS: 15 +4
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 7  | bonus +3 (Critter +1, Gambler +1, Paralyze +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 10
+  screen: 7 +3 ADV DEFENSE ROLL
+  screen: HIT
+  DAMAGE  BABA YAGA rolled d20 = 17  => TOTAL 17
+  HP  YOU -17  ->  48/65
+  RESULT  BABA YAGA attack 19 vs defense roll 10  =>  HIT
+  DAMAGE  roll 17, dealt 17 to YOU
+  screen: YOU TAKE 17 DAMAGE
+
+==== TURN 6: YOUR ATTACK ====
+  HP: Zan 48/65, Baba Yaga 17/80
+  augment state (YOU): Gambler=10010
+  augment state (BABA YAGA): Lifesteal=2
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 20  | bonus +3 (Critter +1, Gambler +1, Paralyze +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 23  (NATURAL 20)
+  screen: 20 +1 (CRITTER) +1 (GAMBLER) +1 (PARALYZE) ADV ATTACK ROLL
+  screen: CRITICAL HIT (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 18  | bonus +9  | multiplier x2  => TOTAL 49
+  HP  BABA YAGA -17  ->  0/80
+  RESULT  YOU attack 23 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 49, dealt 49 to BABA YAGA
+  screen: 18 +6 (FIREBOLT) +3 (ENGULF) x2 -5 (GAMBLER) = 49 DAMAGE
+  screen: PARALYZE
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 6
+  Damage dealt by you: 112   Damage you took: 17
+  Final HP: Zan 48/65, Baba Yaga 0/80

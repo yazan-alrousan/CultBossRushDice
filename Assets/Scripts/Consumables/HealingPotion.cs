@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Cult Dice/Consumables/Healing Potion", fileName = "HealingPotion")]
 public class HealingPotion : Consumable
 {
-    public int amount = 20;
+    public int amount = 25;
 
     public override string OnUse(Combatant user)
     {

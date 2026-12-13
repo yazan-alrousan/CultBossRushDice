@@ -17,4 +17,6 @@ MonoBehaviour:
   damageBonus: 0
   primary: {fileID: 11400000, guid: 074cd020c6922ed4dbd419eff1cb0001, type: 2}
   secondary: {fileID: 11400000, guid: 6160b972fb7a6514dadde901875518aa, type: 2}
-  startingUpgrades: []
+  startingUpgrades:
+  - {fileID: 11400000, guid: 1ca5d0021b7f96d4d8ccd81be879ccd0, type: 2}
+  - {fileID: 11400000, guid: 966cf5a9165782443a38eb0694cd1003, type: 2}

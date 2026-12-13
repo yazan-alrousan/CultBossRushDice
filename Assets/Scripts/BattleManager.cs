@@ -77,6 +77,7 @@ public class BattleManager : MonoBehaviour
         yield return new WaitForSeconds(MessageDelay);
         if (message != null && message.text == msg) Say(previous);   // restore the prompt unless something else was said
     }
+
     public void SelectAbility(int index)
     {
         SelectedAbility = Mathf.Clamp(index, 0, 1);
@@ -110,7 +111,7 @@ public class BattleManager : MonoBehaviour
         RefreshBars();
         if (CheckFightOver()) yield break;   // Offering can kill you (Indomitable still revives)
         AfterPlayerAttack();
-    }   
+    }
 
     // ---- state ----
     enum State { Initiative, PlayerAttack, PlayerDamage, PlayerDefense, PlayerMitigation, Busy, Over }
@@ -155,8 +156,10 @@ public class BattleManager : MonoBehaviour
         skipCooldown = 0;
         ConsumableInventory.ResetFight(player);
         RiseStatus.Reset();
+        KarmicDice.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
+        FogStatus.Reset();
         FightLog.Begin(player, enemy);
         CombatEvents.RaiseFightStarted(player, enemy);
 
@@ -274,7 +277,6 @@ public class BattleManager : MonoBehaviour
             ExtraTurns.Player += player.SpeedAttacks;   // stacks with Indomitable and Offering
             player.SpeedAttacks = 0;
         }
-        
 
         string intro = ExtraTurns.Announcement != null ? ExtraTurns.Announcement + " " : "";
         ExtraTurns.Announcement = null;
@@ -455,7 +457,7 @@ public class BattleManager : MonoBehaviour
     IEnumerator DoPlayerDefense()
     {
         if (skipCooldown > 0) skipCooldown--;   // each enemy attack counts as one defense turn
-        
+
         bool braced = player.BraceActive;   // guaranteed block: no defense roll, even against a crit
         player.BraceActive = false;         // used up by this attack
 
@@ -603,6 +605,7 @@ public class BattleManager : MonoBehaviour
         RiseStatus.Reset();
         BleedStatus.Reset();
         BurnStatus.Reset();
+        FogStatus.Reset();
         bool won = enemy.IsDead && !player.IsDead;
 
         player.EndFight(won);
@@ -630,7 +633,27 @@ public class BattleManager : MonoBehaviour
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
-    void Say(string text) { FightLog.Message(text); if (message != null) message.text = text; }
+    static bool HasDigit(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return false;
+        foreach (char ch in s) if (char.IsDigit(ch)) return true;
+        return false;
+    }
+
+    // Fog: hide both health bars while FogStatus.Active
+    void ApplyFogVisibility()
+    {
+        bool show = !FogStatus.Active;
+        if (enemyBar != null && enemyBar.gameObject.activeSelf != show) enemyBar.gameObject.SetActive(show);
+        if (playerBar != null && playerBar.gameObject.activeSelf != show) playerBar.gameObject.SetActive(show);
+    }
+
+    void Say(string text)
+    {
+        FightLog.Message(text);
+        if (message != null) message.text = (FogStatus.Active && HasDigit(text)) ? "???" : text;
+        ApplyFogVisibility();
+    }
 
     IEnumerator SayThen(string text)
     {
@@ -674,7 +697,6 @@ public class BattleManager : MonoBehaviour
         }
 
         riseLog.text = "RISE: " + RiseStatus.Stacks;
-            
     }
 
     void RefreshCritLog()
@@ -698,6 +720,7 @@ public class BattleManager : MonoBehaviour
     void ShowDice(string label, RollContext r)
     {
         if (diceLog == null || r == null) return;
+        if (FogStatus.Active) { diceLog.text = "???"; return; }
 
         if (r.DieA == 0) { diceLog.text = label + ": " + r.Natural; return; }
 
@@ -711,6 +734,7 @@ public class BattleManager : MonoBehaviour
         if (playerBar != null) { playerBar.maxValue = player.MaxHP; playerBar.value = player.CurrentHP; }
         RefreshCritLog();
         RefreshRiseLog();
+        ApplyFogVisibility();
     }
 
     /// <summary>"14 +5 (BLESSED) +2 (FINESSE) +5 (VANISH)": natural roll, then each bonus with its source.</summary>

@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 92334c08d1006c2419498012004146e0, type: 3}
-  m_Name: EnemyData
+  m_Name: Fodder3
   m_EditorClassIdentifier: Assembly-CSharp::CombatantData
-  displayName: Pig
+  displayName: Fodder3
   sprite: {fileID: 0}
-  maxHP: 120
+  maxHP: 65
   usesFixedDefense: 1
-  fixedDefense: 12
-  initiativeBonus: 20
-  attackBonus: 20
+  fixedDefense: 15
+  initiativeBonus: 0
+  attackBonus: 3
   defenseBonus: 0
-  damageBonus: 20
+  damageBonus: 0
   weapon: {fileID: 0}
   goldReward: 10
   startingAugments: []

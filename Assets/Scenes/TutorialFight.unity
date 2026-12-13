@@ -3473,7 +3473,7 @@ GameObject:
   - component: {fileID: 1301378913}
   - component: {fileID: 1301378914}
   m_Layer: 5
-  m_Name: Slider
+  m_Name: EnemyHealth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3750,7 +3750,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
   balance: {fileID: 11400000, guid: 6df9303b209a08f4e9b8e949ba7ec9ab, type: 2}
   defaultPlayer: {fileID: 11400000, guid: 586528c84cca14341976e38d64eb99bb, type: 2}
-  defaultEnemy: {fileID: 11400000, guid: 305467722d0fa59469a26d663546acdc, type: 2}
+  defaultEnemy: {fileID: 11400000, guid: c4a9ff774e0029d489d1a253f9635eef, type: 2}
   rollIcon: {fileID: 1586152534}
   attackIcon: {fileID: 6993478192833665397, guid: 712f9a84f39ce2d488e86c1aea57a61a, type: 3}
   damageIcon: {fileID: -3272155954006562409, guid: 499494f2d69eb4c448b8d61bcc6c7dd5, type: 3}
@@ -3803,7 +3803,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c1eb9dd9acab614d82287575a9eeb8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableTester
-  give: []
+  give:
+  - {fileID: 11400000, guid: 2bb88d9f401618146a63190caa7400f8, type: 2}
+  - {fileID: 11400000, guid: e6472518443f25f4bb7fb201a416c21f, type: 2}
+  - {fileID: 11400000, guid: ddc12d1d2046d4045aaa5fe03e5f5a73, type: 2}
 --- !u!1 &1695414312
 GameObject:
   m_ObjectHideFlags: 0

@@ -54,20 +54,24 @@ public class CombatResolver
 
         ConsumableInventory.BeforeRoll(ctx);
 
-        // 2. roll the d20
+        // 2. roll the d20 (hidden karmic dice help the player after a cold streak)
+        bool karmic = KarmicDice.Enabled && roller != null && roller.IsPlayer;
+
         if (ctx.Advantage != 0)
         {
-            ctx.DieA = DiceRoller.Roll(DiceRoller.D20, 0);   // plain single d20
-            ctx.DieB = DiceRoller.Roll(DiceRoller.D20, 0);   // plain single d20
+            ctx.DieA = karmic ? KarmicDice.Die() : DiceRoller.Roll(DiceRoller.D20, 0);
+            ctx.DieB = karmic ? KarmicDice.Die() : DiceRoller.Roll(DiceRoller.D20, 0);
             ctx.Natural = ctx.Advantage > 0 ? Mathf.Max(ctx.DieA, ctx.DieB) : Mathf.Min(ctx.DieA, ctx.DieB);
         }
         else
         {
-            ctx.Natural = DiceRoller.Roll(DiceRoller.D20, 0);
+            ctx.Natural = karmic ? KarmicDice.Die() : DiceRoller.Roll(DiceRoller.D20, 0);
         }
 
+        if (karmic) KarmicDice.Record(ctx.Natural);
+
         ConsumableInventory.AfterDie(ctx);
-        
+
         // 3. augments act after the roll (rerolls, reacting to the number)
         foreach (var pair in augments)
         {
@@ -76,7 +80,7 @@ public class CombatResolver
             FightLog.NoteEffect(pair.Key, 0, 0, ctx.RerollCount - rerollsBefore);
         }
 
-        FightLog.Roll(ctx);                 // <-- new
+        FightLog.Roll(ctx);
         CombatEvents.RaiseRollMade(ctx);
         return ctx;
     }
@@ -146,7 +150,7 @@ public class CombatResolver
         return dmg;
     }
 
-    // Mitigation: a plain d20 (no bonuses), halved, subtracted from the incoming damage.
+    // Mitigation: a plain d20 (no bonuses), subtracted in full from the incoming damage.
     public RollContext RollMitigation(AttackOutcome outcome)
     {
         var roll = Roll(RollType.Mitigation, outcome.Defender, outcome.Attacker, 0);
@@ -156,7 +160,7 @@ public class CombatResolver
         outcome.Mitigation = Mathf.Clamp(roll.Natural, 0, incoming);   // 8 -> 8, never negative
 
         foreach (var pair in CollectAugments(outcome.Attacker, outcome.Defender))
-            pair.Key.OnMitigationRolled(outcome, pair.Value);              // heals happen here, before damage
+            pair.Key.OnMitigationRolled(outcome, pair.Value);          // heals happen here, before damage
 
         return roll;
     }
