@@ -12,8 +12,12 @@ public class Withstand : DefenseAugment
     //          2 = the attack was rolled; its damage roll gets the buff only if it hits
     const int None = 0, WaitingForAttack = 1, AttackRolled = 2;
 
-    public override bool OffersMitigation(Combatant owner) { return true; }
+    [Range(0f, 1f)] public float hpThreshold = 0.5f;   // only offered at or below this fraction of max HP
 
+    public override bool OffersMitigation(Combatant owner)
+    {
+        return owner.CurrentHP <= owner.MaxHP * hpThreshold;   // 50 max HP: offered at 25 or less
+    }
     public override void OnMitigationRolled(AttackOutcome outcome, Combatant owner)
     {
         if (outcome.Defender != owner) return;   // only when WE were hit

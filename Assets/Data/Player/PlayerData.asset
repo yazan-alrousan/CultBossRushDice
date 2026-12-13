@@ -21,10 +21,7 @@ MonoBehaviour:
   attackBonus: 0
   defenseBonus: 0
   damageBonus: 0
-  weapon: {fileID: 0}
+  weapon: {fileID: 11400000, guid: 40d24763f5b364446a61b0ef24840c4d, type: 2}
   goldReward: 10
   startingAugments:
-  - {fileID: 11400000, guid: 13ba3b6f2d4d08744802651e2aebf2d0, type: 2}
-  - {fileID: 11400000, guid: 5567b5e8f6d849049b4278a4cf598724, type: 2}
-  - {fileID: 11400000, guid: 69fe22365b3277d4f8e15406a258fa10, type: 2}
-  - {fileID: 11400000, guid: fe8169539b8690e4080b2da0dc4fd060, type: 2}
+  - {fileID: 11400000, guid: a1d37ad1d90db82428156babf4fbdc4c, type: 2}

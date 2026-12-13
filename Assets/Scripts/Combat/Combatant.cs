@@ -17,6 +17,7 @@ public class Combatant
     public int NextDefenseBonus;     // Brace: bonus to the next defense roll, cleared by BattleManager
     public List<WeaponUpgrade> WeaponUpgrades = new List<WeaponUpgrade>();
     public bool BraceActive;   // Brace: the next enemy attack is automatically blocked
+    public bool ImmolateActive;   // Immolate: the next attack is a guaranteed critical hit
     public WeaponData Weapon;
     public Inventory Inventory { get; private set; }
 
@@ -109,6 +110,7 @@ public class Combatant
     // ---------- fight lifecycle ----------
     public void BeginFight()
     {
+        ImmolateActive = false;
         counters.Clear();
         foreach (var a in new List<Augment>(Inventory.All())) a.OnFightStart(this);
     }

@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombatantData
   displayName: Pig
   sprite: {fileID: 0}
-  maxHP: 30
+  maxHP: 120
   usesFixedDefense: 1
   fixedDefense: 12
   initiativeBonus: 0
-  attackBonus: 0
+  attackBonus: 20
   defenseBonus: 0
-  damageBonus: 0
+  damageBonus: 10
   weapon: {fileID: 0}
   goldReward: 10
   startingAugments: []

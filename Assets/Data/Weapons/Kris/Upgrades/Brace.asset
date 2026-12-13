@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4360779433b621b4b9239800746b4fc4, type: 3}
   m_Name: Brace
   m_EditorClassIdentifier: Assembly-CSharp::Brace
-  displayName: 
-  description: 
+  displayName: Brace
+  description: Skip your turn to guarantee a block on your next defense roll.
   icon: {fileID: 0}

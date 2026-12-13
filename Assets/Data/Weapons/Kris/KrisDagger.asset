@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8105efa3c46c59340872e5895ec60ce1, type: 3}
   m_Name: KrisDagger
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  displayName: Fists
+  displayName: Kris Dagger
   icon: {fileID: 0}
   damageBonus: 0
-  primary: {fileID: 0}
-  secondary: {fileID: 0}
-  startingUpgrades: []
+  primary: {fileID: 11400000, guid: f42fbfe66399b0e4abcc968cc2582b2a, type: 2}
+  secondary: {fileID: 11400000, guid: 1c6e5f7fb60496840b5e8ce849b30bc3, type: 2}
+  startingUpgrades:
+  - {fileID: 11400000, guid: 8df4a8974ff72a04eb2b88550323801c, type: 2}
+  - {fileID: 11400000, guid: 62b7fccfd609bc648a69eeb7508246a5, type: 2}

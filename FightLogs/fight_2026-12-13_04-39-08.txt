@@ -1,0 +1,84 @@
+FIGHT LOG  2026-12-13 04:39:08
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +3, defense +3
+    weapon: FireWand
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Gambler: Every even attack roll reduces crit threshold of the next critical hit by 1. Every odd attack roll reduces the damage of the next crit critical hit by 5. Stacks reset on crit.
+      - Paralyze: On a critical hit, paralyze the enemy, rendering them unable to attack or defend for their next turn. On a critical fail on a dodge, you become paralyzed instead and wont be able to attack and will have disadvantage on the next defense roll.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 19  => TOTAL 19
+  INITIATIVE  PIG rolled d20 = 10  => TOTAL 10
+  screen: YOU ROLLED 19.  PIG ROLLED 10.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 120/120
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 12  => TOTAL 12
+  screen: 12 +1 (GAMBLER) +1 (PARALYZE) +1 (CRITTER) -3 (RISKTAKER) ATTACK ROLL
+  RESULT  YOU attack 12 vs fixed defense 12  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 2: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  augment state (YOU): Risktaker=3, Gambler=10000
+  ATTACK  PIG rolled d20 = 15  => TOTAL 15
+  screen: PIG ATTACKS: 15
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 9  | bonus +3 (Gambler +1, Paralyze +1, Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 12
+  screen: 9 +3 ADV DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 20  => TOTAL 20
+  HP  YOU -20  ->  80/100
+  RESULT  PIG attack 15 vs defense roll 12  =>  HIT
+  DAMAGE  roll 20, dealt 20 to YOU
+  screen: YOU TAKE 20 DAMAGE
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 80/100, Pig 120/120
+  augment state (YOU): Gambler=10000
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 19  | bonus +3 (Gambler +1, Paralyze +1, Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 22  (NATURAL 20)
+  screen: 19 +1 (GAMBLER) +1 (PARALYZE) +1 (CRITTER) ADV ATTACK ROLL
+  screen: CRITICAL HIT (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 1  | bonus +2  | multiplier x2  => TOTAL 6
+  HP  PIG -6  ->  114/120
+  RESULT  YOU attack 22 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 6, dealt 6 to PIG
+  screen: 1 +2 (BURN) x2 = 6 DAMAGE (BURN)
+  screen: PARALYZE
+  HP  PIG -2  ->  112/120
+  screen: BURN 2
+  screen: PIG PARALYZED
+
+==== TURN 4: YOUR ATTACK ====
+  HP: Zan 80/100, Pig 112/120
+  augment state (YOU): Risktaker=2, Paralyze=2
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 18  => TOTAL 18  (NATURAL 20)
+  screen: 18 +1 (GAMBLER) +1 (PARALYZE) +1 (CRITTER) -3 (RISKTAKER) ATTACK ROLL (PARALYZED)
+  screen: CRITICAL HIT (x2)
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 20  | bonus +6  | multiplier x2  => TOTAL 52
+  HP  PIG -52  ->  60/120
+  RESULT  YOU attack 18 vs defense roll skipped  =>  CRITICAL HIT
+  DAMAGE  roll 52, dealt 52 to PIG
+  HP  PIG -8  ->  52/120
+  screen: 20 +6 (FIREBOLT) x2 = 52 DAMAGE (COMBUST 8)
+  screen: PARALYZE
+  screen: PIG PARALYZED
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 80/100, Pig 52/120
+  augment state (YOU): Paralyze=2
+  screen: YOUR TURN.

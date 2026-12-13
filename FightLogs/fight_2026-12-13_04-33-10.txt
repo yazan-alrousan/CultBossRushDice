@@ -1,0 +1,44 @@
+FIGHT LOG  2026-12-13 04:33:10
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: attack +3, defense +3
+    weapon: FireWand
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Gambler: Every even attack roll reduces crit threshold by 1. Every odd attack roll increases crit threshold by 1 to a maximum of 3.
+      - Paralyze: On a critical hit, paralyze the enemy, rendering them unable to attack or defend for their next turn. On a critical fail on a dodge, you become paralyzed instead and wont be able to attack and will have disadvantage on the next defense roll.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+  Enemy : Pig  HP 120/120  fixed defense 12
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 5  => TOTAL 5
+  INITIATIVE  PIG rolled d20 = 13  => TOTAL 13
+  screen: YOU ROLLED 5.  PIG ROLLED 13.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 120/120
+  ATTACK  PIG rolled d20 = 17  => TOTAL 17
+  screen: PIG ATTACKS: 17
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 12  => TOTAL 12
+  screen: 12 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 7  => TOTAL 7
+  HP  YOU -7  ->  93/100
+  RESULT  PIG attack 17 vs defense roll 12  =>  HIT
+  DAMAGE  roll 7, dealt 7 to YOU
+  screen: YOU TAKE 7 DAMAGE
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 93/100, Pig 120/120
+  augment state (YOU): Risktaker=3
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 14  | bonus +3 (Gambler +1, Paralyze +1, Critter +1)  | ADVANTAGE (2 dice, kept highest)  => TOTAL 17
+  screen: 14 +1 (GAMBLER) +1 (PARALYZE) +1 (CRITTER) ADV ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE

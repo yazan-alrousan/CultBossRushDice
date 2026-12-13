@@ -17,5 +17,6 @@ MonoBehaviour:
     and a +5 bonus to damage.
   icon: {fileID: 0}
   treeDefenseBonus: 2
-  minDifference: 5
-  damageBonus: 5
+  minDifference: 10
+  attackBonus: 5
+  cooldownAttacks: 2

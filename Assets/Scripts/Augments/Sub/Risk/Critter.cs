@@ -6,6 +6,7 @@ public class Critter : RiskAugment
 {
     public int critReduction = 2;   // crit on 18, 19, 20
     public int penalty = 2;
+    public override int GetCritShift(Combatant owner) { return -critReduction; }
 
     const int Penalized = 1;
 

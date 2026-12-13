@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(menuName = "Cult Dice/Augments/Risktaker", fileName = "Risktaker")]
 public class Risktaker : Augment
@@ -8,42 +8,39 @@ public class Risktaker : Augment
 
     // Per-fight memory, stored on the owner (never in this asset's fields):
     // 0 = Idle: the next attack/defense roll is the FIRST of a round
-    // 1 = Pressed: button was pressed, the next roll gets advantage
-    // 2 = PendingPenalty: first roll had advantage, so the second roll gets -3
-    // 3 = PendingAdvantage: first roll had -3, so the second roll gets advantage
-    const int Idle = 0, Pressed = 1, PendingPenalty = 2, PendingAdvantage = 3;
+    // 1 = PickAdv: ADVANTAGE button pressed, the next roll gets advantage
+    // 2 = PickPen: -3 button pressed, the next roll gets -3
+    // 3 = PendingPenalty: first roll had advantage, so the second roll gets -3
+    // 4 = PendingAdvantage: first roll had -3, so the second roll gets advantage
+    const int Idle = 0, PickAdv = 1, PickPen = 2, PendingPenalty = 3, PendingAdvantage = 4;
 
-    // The button asks this to decide whether it may slide up.
-    public bool IsFirstRollOfRound(Combatant owner)
-    {
-        return owner.GetCounter(this) == Idle;
-    }
+    // The prompt asks this to decide whether it may slide up.
+    public bool IsFirstRollOfRound(Combatant owner) { return owner.GetCounter(this) == Idle; }
 
-    // Called by the Risktaker button when the player presses it.
-    public void Activate(Combatant owner)
+    // Called by the two buttons.
+    public void Activate(Combatant owner, bool advantage)
     {
-        if (owner.GetCounter(this) == Idle) owner.SetCounter(this, Pressed);
+        if (owner.GetCounter(this) == Idle) owner.SetCounter(this, advantage ? PickAdv : PickPen);
     }
 
     public override void BeforeRoll(RollContext ctx, Combatant owner)
     {
-        if (ctx.Roller != owner) return;                                   // only our own rolls
-        if (ctx.Type != RollType.Attack && ctx.Type != RollType.Defense) return;  // not damage/initiative
+        if (ctx.Roller != owner) return;
+        if (ctx.Type != RollType.Attack && ctx.Type != RollType.Defense) return;
 
         switch (owner.GetCounter(this))
         {
-            case Idle:                       // first roll, button not pressed
-                ctx.Bonus -= penalty;
-                if (ctx.Type == RollType.Attack) CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("RISKTAKER", -penalty));
-                owner.SetCounter(this, PendingAdvantage);
-                break;
-            case Pressed:                    // first roll, button pressed
+            case PickAdv:                    // first roll, advantage chosen
                 GiveAdvantage(ctx);
                 owner.SetCounter(this, PendingPenalty);
                 break;
+            case Idle:                       // safety fallback: no choice was made
+            case PickPen:                    // first roll, -3 chosen
+                ApplyPenalty(ctx);
+                owner.SetCounter(this, PendingAdvantage);
+                break;
             case PendingPenalty:             // second roll after choosing advantage
-                ctx.Bonus -= penalty;
-                if (ctx.Type == RollType.Attack) CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("RISKTAKER", -penalty));
+                ApplyPenalty(ctx);
                 owner.SetCounter(this, Idle);
                 break;
             case PendingAdvantage:           // second roll after taking the penalty
@@ -51,6 +48,13 @@ public class Risktaker : Augment
                 owner.SetCounter(this, Idle);
                 break;
         }
+    }
+
+    void ApplyPenalty(RollContext ctx)
+    {
+        ctx.Bonus -= penalty;
+        if (ctx.Type == RollType.Attack)
+            CombatNotes.AttackSources.Add(new KeyValuePair<string, int>("RISKTAKER", -penalty));
     }
 
     static void GiveAdvantage(RollContext ctx)
