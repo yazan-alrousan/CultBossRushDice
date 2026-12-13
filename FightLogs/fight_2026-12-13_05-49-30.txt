@@ -1,0 +1,16 @@
+FIGHT LOG  2026-12-13 05:49:30
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: none
+    weapon: Kris Dagger
+    augments: none
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 7  => TOTAL 7
+  INITIATIVE  PIG rolled d20 = 1  => TOTAL 1
+  screen: YOU ROLLED 7.  PIG ROLLED 1.

@@ -1,0 +1,85 @@
+FIGHT LOG  2026-12-13 05:39:54
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 100/100  rolls defense
+    bonuses: none
+    weapon: Kris Dagger
+    augments: none
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 17  => TOTAL 17
+  INITIATIVE  PIG rolled d20 = 12  => TOTAL 12
+  screen: YOU ROLLED 17.  PIG ROLLED 12.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 50/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 12  => TOTAL 12
+  screen: 12 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 20  => TOTAL 20
+  HP  PIG -20  ->  30/50
+  RESULT  YOU attack 12 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 20, dealt 20 to PIG
+  screen: 20 = 20 DAMAGE
+
+==== TURN 2: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 30/50
+  ATTACK  PIG rolled d20 = 5  => TOTAL 5
+  screen: PIG ATTACKS: 5
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 16  => TOTAL 16
+  screen: 16 DEFENSE ROLL
+  RESULT  PIG attack 5 vs defense roll 16  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 3: YOUR ATTACK ====
+  HP: Zan 100/100, Pig 30/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 16  => TOTAL 16
+  screen: 16 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 14  => TOTAL 14
+  HP  PIG -14  ->  16/50
+  RESULT  YOU attack 16 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 14, dealt 14 to PIG
+  screen: 14 = 14 DAMAGE
+
+==== TURN 4: PIG ATTACKS ====
+  HP: Zan 100/100, Pig 16/50
+  ATTACK  PIG rolled d20 = 16  => TOTAL 16
+  screen: PIG ATTACKS: 16
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 1  => TOTAL 1
+  screen: 1 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 3  => TOTAL 3
+  HP  YOU -3  ->  97/100
+  RESULT  PIG attack 16 vs defense roll 1  =>  HIT
+  DAMAGE  roll 3, dealt 3 to YOU
+  screen: YOU TAKE 3 DAMAGE
+
+==== TURN 5: YOUR ATTACK ====
+  HP: Zan 97/100, Pig 16/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 16  => TOTAL 16
+  screen: 16 ATTACK ROLL
+  screen: HIT
+  screen: ROLL DAMAGE
+  DAMAGE  YOU rolled d20 = 18  => TOTAL 18
+  HP  PIG -16  ->  0/50
+  RESULT  YOU attack 16 vs fixed defense 10  =>  HIT
+  DAMAGE  roll 18, dealt 18 to PIG
+  screen: 18 = 18 DAMAGE
+  screen: VICTORY / +10 GOLD
+
+==== FIGHT OVER: VICTORY ====
+  Turns: 5
+  Damage dealt by you: 52   Damage you took: 3
+  Final HP: Zan 97/100, Pig 0/50

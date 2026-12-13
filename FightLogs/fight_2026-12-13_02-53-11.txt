@@ -1,0 +1,25 @@
+FIGHT LOG  2026-12-13 02:53:11
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 65/100  rolls defense
+    bonuses: attack +3, defense +3
+    weapon: Kris Dagger
+    augments:
+      - Risktaker: Choose which roll to have advantage and which roll to have -3.
+      - Critter: The number required to crit is reduced by 2.
+On any roll that results in a 1, natural or not, reduces your next roll by -2.
+      - Gambler: Every even attack roll reduces crit threshold by 1. Every odd attack roll increases crit threshold by 1 to a maximum of 3.
+      - Paralyze: On a critical hit, paralyze the enemy, rendering them unable to attack or defend for their next turn. On a critical fail on a dodge, you become paralyzed instead and wont be able to attack and will have disadvantage on the next defense roll.
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 18  => TOTAL 18
+  INITIATIVE  PIG rolled d20 = 4  => TOTAL 4
+  screen: YOU ROLLED 18.  PIG ROLLED 4.
+
+==== TURN 1: YOUR ATTACK ====
+  HP: Zan 65/100, Pig 50/50
+  screen: YOUR TURN.

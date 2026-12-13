@@ -1,0 +1,51 @@
+FIGHT LOG  2026-12-13 04:25:19
+Zan vs Pig
+
+STARTING SETUP
+  Player: Zan  HP 1/1  rolls defense
+    bonuses: none
+    weapon: Kris Dagger
+    augments: none
+  Enemy : Pig  HP 50/50  fixed defense 10
+    bonuses: none
+    augments: none
+
+---- INITIATIVE ----
+  INITIATIVE  YOU rolled d20 = 2  => TOTAL 2
+  INITIATIVE  PIG rolled d20 = 19  => TOTAL 19
+  screen: YOU ROLLED 2.  PIG ROLLED 19.
+
+==== TURN 1: PIG ATTACKS ====
+  HP: Zan 1/1, Pig 50/50
+  ATTACK  PIG rolled d20 = 1  => TOTAL 1  (NATURAL 1)
+  screen: PIG ATTACKS: 1
+  RESULT  PIG attack 1 vs defense roll skipped  =>  CRITICAL FAIL (auto-miss)
+  screen: MISS
+
+==== TURN 2: YOUR ATTACK ====
+  HP: Zan 1/1, Pig 50/50
+  screen: YOUR TURN.
+  ATTACK  YOU rolled d20 = 8  => TOTAL 8
+  screen: 8 ATTACK ROLL
+  RESULT  YOU attack 8 vs fixed defense 10  =>  BLOCKED (attack must be HIGHER than defense)
+  screen: MISS
+
+==== TURN 3: PIG ATTACKS ====
+  HP: Zan 1/1, Pig 50/50
+  ATTACK  PIG rolled d20 = 9  => TOTAL 9
+  screen: PIG ATTACKS: 9
+  screen: ROLL DEFENSE
+  DEFENSE  YOU rolled d20 = 4  => TOTAL 4
+  screen: 4 DEFENSE ROLL
+  screen: HIT
+  DAMAGE  PIG rolled d20 = 4  => TOTAL 4
+  HP  YOU -1  ->  0/1
+  RESULT  PIG attack 9 vs defense roll 4  =>  HIT
+  DAMAGE  roll 4, dealt 4 to YOU
+  screen: YOU TAKE 4 DAMAGE
+  screen: YOU DIED
+
+==== FIGHT OVER: DEFEAT ====
+  Turns: 3
+  Damage dealt by you: 0   Damage you took: 4
+  Final HP: Zan 0/1, Pig 50/50
